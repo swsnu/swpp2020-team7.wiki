@@ -274,3 +274,4 @@ Compared to existing services, "냉파" has distinct target customers, which are
     1. When "Register" button is clicked after all the required contents are filled out, "Your post has been edited" alert appears, and the users should see the edited version of the post.
 
 ## User Interface Requirements
+![user_interface_requuirements](https://user-images.githubusercontent.com/59638528/96373921-76317f80-11aa-11eb-91eb-ee95cd7dda97.png)
