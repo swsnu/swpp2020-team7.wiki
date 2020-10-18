@@ -198,7 +198,7 @@ Compared to existing services, "냉파" has distinct target customers, which are
     > - Food Category: The user can choose the food category(Korean, Chinese, etc.). The selected one is marked as orange, while others are in gray.
     > - Ingredients: Name(select box), Amount(input form)
     > - Tag: Hashtag(#)(input form)
-    > When the user clicks on “Confirm” button on each of the modals, the revised contents are reflected to the existing page.
+    <br> When the user clicks on “Confirm” button on each of the modals, the revised contents are reflected to the existing page.
     3. If the user edits the explanation of the recipe, when the user clicks on “Recipe Register” button, an alert appears and says, "Recipe has changed. Would you like to do automated material extraction again?".
         1. When the user clicks on “Re-register ingredients”, then the automatic extraction based on the inputs is done again.
         2. When the user clicks on “Register Recipe” button, the recipe is created, and the user is redirected to “Recipe detail” page.
