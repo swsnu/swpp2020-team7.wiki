@@ -587,7 +587,7 @@ get filtered recipe list which contains the contents the user typed in.
    - PUT(‘/api/articles/:id/like’)
    - toggle like count for like and dislike the article
 
-**8 Machine Learning Action**   
+**8. Machine Learning Action**   
 
 **state**
 - ingredients: list of ingredient    
@@ -630,6 +630,11 @@ Following chart shows the RESTful APIs specifications. We used the models we dis
 | **Article**    | */articles*                               | get article list            | create new article      |                           |                             |
 |                | */articles/:id*                           | get specific  article       |                         | edit article info         | delete specific  article    |
 |                | */articles/:id/like*                      |                             |                         | toggle article like  count |                             |
+| **ML**         | */extract/ingredients*                    | get ingredient list         |                         |                           |                             |
+|                | */extract/foodcategory*                   | get food category list      |                         |                           |                             |
+|                | */extract/hashtag*                        | get hashtag list            |                         |                           |                             |
+
+
 ## Implementation Plan
 We will develop ‘Sign up’, ‘Login’, ‘My Fridge’, ‘Create Recipe’, ‘Create Article’, ‘Recipe List’, ‘Recipe Detail’ and ’Article List’ page until sprint 3 so that we can construct the user related backend initially. Then we will develop other pages in order considering their dependencies.
 
@@ -679,5 +684,5 @@ Every APIs would be tested using the following frameworks. We will develop the t
 
 We plan to test our user stories with Travis CI.
 ## Document Revision History
-Rev. 1.0 2020/10/31 - initial version
+Rev. 1.0 2020/10/31 - initial version        
 Rev. 1.1 2020/11/2 - edited action/reducer & backend API & frontend algorithm & template images
