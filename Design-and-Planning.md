@@ -590,9 +590,10 @@ get filtered recipe list which contains the contents the user typed in.
 **8. Machine Learning Action**   
 
 **state**
-- ingredients: list of ingredient    
+- ingredients: list of ingredient object(`{id:int, name:string, category:string}`)    
 - food_category: string    
-- hashtags: list of hashtag       
+- hashtags: list of hashtag object
+- region : `{id:int, gu-name:string, dong-name:string, range:int}`      
 
 **action**
 - getIngredients(recipe_content: string)
