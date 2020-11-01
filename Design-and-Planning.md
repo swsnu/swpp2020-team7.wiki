@@ -631,7 +631,7 @@ Following chart shows the RESTful APIs specifications. We used the models we dis
 |                | */articles/:id*                           | get specific  article       |                         | edit article info         | delete specific  article    |
 |                | */articles/:id/like*                      |                             |                         | toggle article like  count |                             |
 | **ML**         | */extract/ingredients*                    | get ingredient list         |                         |                           |                             |
-|                | */extract/foodcategory*                   | get food category list      |                         |                           |                             |
+|                | */extract/foodcategory*                   | get food category           |                         |                           |                             |
 |                | */extract/hashtag*                        | get hashtag list            |                         |                           |                             |
 
 
