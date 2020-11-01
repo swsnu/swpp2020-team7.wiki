@@ -349,7 +349,7 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **19. Create/Edit Article**
 
-+ onClickCreateArticle(title:string, item:string, images:list of images, content:string, sale:string, purpose:string) – call POST ‘articles’ api(or PUT ‘articles/:id’ if Edit Article) and redirect to “Article Detail” page of the newly created article.
++ onClickCreateArticle(title:string, item:string, price:string, images:list of images, content:string, sale:string, purpose:string) – call POST ‘articles’ api(or PUT ‘articles/:id’ if Edit Article) and redirect to “Article Detail” page of the newly created article.
 + onClickAddImage() – the modal for uploading new image pops up.
 + onClickDeleteImage() – selected image removed from the state.
 + onClickForBuy() – set state ‘isForBuy’ true, ‘isForSell’ false.
@@ -419,84 +419,84 @@ The diagram above shows the relation between the views(frontend) and the models(
 **1. User Action**    
 
 **state**    
-- logged_user : user object(id, username, name, password, date of birth, email, profile_image, gu-name, dong-name, range)
+- logged_user : user object(`{id:int, username:string, name:string, password:string, date_of_birth:string, email:string, profile_image:image, gu-name:string, dong-name:string, range:int}`)
 - selected_user: user object(the designated user’s profile) 
 - today_star: list of user object
 - notification: list of notification object of logged user    
 
 **action**
 - signup(username: string, name: string, password: string, date-of-birth: string, email: string)
-   - POST(‘/api/signup/’) 
+   - `POST(‘/api/signup/’)` 
    - create new user with username, name, password, email, date of birth
 - setRegion(gu-name:string, dong-name:string, range:number) 
-   - POST(‘/api/users/:id/region)’ 
+   - `POST(‘/api/users/:id/region)`
    - set region info of user with ‘gu-name’, ‘dong-name’ and ‘range’ info 
 - login(username:string, passoword:string) 
-   - POST(‘/api/login/’) 
+   - `POST(‘/api/login/’)` 
    - login with given username and password 
 - logout() 
-   - POST(‘/api/logout/’) 
+   - `POST(‘/api/logout/’)` 
    - logout
 - getUserProfile(id:number) 
-   - GET(‘/api/users/:id’) 
+   - `GET(‘/api/users/:id’)` 
    - get specific user info 
 - editUser(name:string, date-of-birth:string, email:string, gu-name:string, dong-name:string, range: number, password:string, profile-image:image) 
-   - PUT(‘/api/users/:id/’)  
+   - `PUT(‘/api/users/:id/’)`  
    - edit user information with ‘name’, ‘date of birth’, ‘email’, ‘gu-name’, ‘dong-name’, ‘range’, ‘profile-image’ and ‘password’. 
 - changePassword(password: password) 
-   - PUT(‘/api/users/:id/’)
+   - `PUT(‘/api/users/:id/’)`
    - change user’s password
 - getNotifications(id:number) 
-   - GET(‘/api/users/:id/notification’) 
+   - `GET(‘/api/users/:id/notification’)`
    - get user notifications
 
 **2. Chatroom Action**   
 
 **state**
-- chatroom_list: list of chatroom object (chatmember, chat message, recipe id)
+- chatroom_list: list of chatroom object (`{id:int, chat_member:int, chat:[{content:string, author:id}, {...}, ...], recipe_id:int}`)
 - chat_detail: chatroom object 
 
 **action**
 - getChatRoomList() 
-   - GET (‘/api/users/:id/chatrooms/’)  
+   - `GET (‘/api/users/:id/chatrooms/’)`  
    - get all the chatroom list from the backend data.
 - getChatRoom(id:number) 
-   - GET(‘/api/users/:user_id/chatrooms/:id/’) 
+   - `GET(‘/api/users/:user_id/chatrooms/:id/’)` 
    - get specific chatroom info 
-- createChatRoom(user_id: number) 
-   - POST(‘/api/users/:id/chatrooms/)  
+- createChatRoom(id: number) 
+   - `POST(‘/api/users/:id/chatrooms/)`  
    - create new chatroom with specific user id argument.
 - sendChat(id:number, chat: string) 
-   - PUT (‘/api/users/:user_id/chatrooms/:id) 
+   - `PUT (‘/api/users/:user_id/chatrooms/:id)` 
    - edit specific chatroom with the given chat information
 
 **3. Fridge Action**     
 
 **state** 
-- ingredient_list: list of ingredient object(ingredient, category) 
+- ingredient_list: list of ingredient object(`{id:int, ingredient:string, category:string}`) 
 - user_ingredients: list of ingredients in user’s fridge
 - searched_ingredients: list of ingredients(the result of search ingredient action)
 
 **action**
 - getFridge(id:number) 
-   - GET(‘/api/users/:id/fridge/’) 
+   - `GET(‘/api/users/:id/fridge/’)` 
    - get Fridge Information of logged user  
 - addIngredientToFridge (ingredient:string, category:string) 
-   - POST(‘/api/users/:id/fridge/’) 
+   - `POST(‘/api/users/:id/fridge/’)` 
    - add new ingredient with food category to logged user’s fridge
 - deleteIngredientFromFridge (id: number) 
-   - DELETE(‘/api/users/:user_id/fridge/:id’) 
+   - `DELETE(‘/api/users/:user_id/fridge/:id’)` 
    - delete specific ingredient from logged user’s fridge 
 - searchIngredient(ingredient: string) 
    - search for specific ingredient the user typed in and return the target ingredient
 - toggleTadayIngredient(id: number) 
-   - PUT(‘/api/users/:user_id/fridge/:id’)
+   - `PUT(‘/api/users/:user_id/fridge/:id’)`
    - toggle today’s Ingredient attribute of ingredient. This action is called when the user clicks on addTodayIngredient button or deleteTodayIngredient button. 
 
 **4. Recipe Action**   
 
 **state**
-- today_recipe: list of recipe object (food name, food category, food images, cook time, recipe content, ingredients, hashtags)
+- today_recipe: list of recipe object (`{id:int, food_name:string, food category:string, food_images:[image, image,...], cook_time:string, recipe_content:string, ingredients:[{ingredient:string, quantity:string}, {...}, ...], hashtags: [hashtag:string, ...]}`)
 - recipe_list: list of recipe object
 - my_recipes: list of recipe object
 - selected_recipe: recipe object
@@ -504,87 +504,87 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **action**
 - getRecipeList() 
-   - GET (‘/api/recipes/’)
+   - `GET (‘/api/recipes/’)`
    - get all the recipe list from the backend data.
 - getRecipe(id:number)  
-   - GET(‘/api/recipes/:id/’)  
+   - `GET(‘/api/recipes/:id/’)`  
    - get specific recipe info and save it to the ‘selected_recipe’ state.
 - searchRecipe(keyword:string) 
    - get filtered recipe list which contains the contents the user typed in.
 - createRecipe(food_name:string, food_category:string, food_images: list of images, cook_time: string, recipe_content:string, ingredients: list of string, hashtags: list of string) 
-   - POST(‘/api/recipes/’)  
+   - `POST(‘/api/recipes/’)`  
    - create new recipe with food name, food category, food images, cook time, recipe content, necessary ingredients, and hashtags.
 - editRecipe(food_name:string, food_category:string, food_images: list of images, cook_time: string, recipe_content:string, ingredients: list of string, hashtags: list of string)
-   - PUT (‘/api/recipes/:id/’) 
+   - `PUT (‘/api/recipes/:id/’)` 
    - edit specific recipe with the given recipe information.
 - deleteRecipe(id:number) 
-   - DELETE(‘/api/recipes/:id/’)
+   - `DELETE(‘/api/recipes/:id/’)`
    - delete specific recipe.
 - likeRecipe(id:number) 
-   - PUT(‘/api/recipes/:id/like’)
+   - `PUT(‘/api/recipes/:id/like’)`
    - toggle like count for like and dislike the recipe
 
 **5. Ingredient Action**   
 
 **state** 
-- today_ingredient: list of ingredient object(name, category, quantity)
+- todays_ingredient: list of ingredient object(`{id:int, name:string, category:string, quantity:string}`)
 - ingredient_list: list of ingredient object
 
 **action**
 - getIngredientList() 
-   - GET (‘/api/Ingredients/’)  
+   - `GET (‘/api/Ingredients/’)`  
    - get all the ingredients from the backend data.
 
 **6. Comment Action**   
 
 **state** 
-- comments: list of comment object(id, content, recomment)    
+- comments: list of comment object(`{id: int, content:string, like_count:int, dislike_count:int, recomments:[{recomment_id: int, content: string, …}, {…}]}`)    
 
 **action**
 - getCommentList(recipe: string) 
-   - GET (‘/api/recipes/:id/comments/’)  
+   - `GET (‘/api/recipes/:id/comments/’)`  
    - get all the comment list from the backend data 
 - createComment(id:number, content: string) 
-   - POST(‘/api/recipes/:id/comments/’) 
+   - `POST(‘/api/recipes/:id/comments/’)` 
    - create new comment with content input
 - deleteComment(recipe_id:number, id:number) 
-   - DELETE(‘/api/recipes/:recipe_id/comments/: id/’)
+   - `DELETE(‘/api/recipes/:recipe_id/comments/: id/’)`
    - delete specific Comment.
 - editComment(recipe_id: number, id: number, comment:string,) 
-   - PUT(‘/api/recipes/:recipe_id/comments/: id/’)
+   - `PUT(‘/api/recipes/:recipe_id/comments/: id/’)`
    - edit specific comment with the given comment information
 - likeComment(recipe_id:number, id:number) 
-   - PUT(‘/api/recipes/:recipe_id/comments/:id/’)
+   - `PUT(‘/api/recipes/:recipe_id/comments/:id/’)`
    - like comment 
 - dislikeComment(recipe_id:number,, id:number) 
-   - PUT(‘/api/recipes/:recipe_id/comments/:id/’)
+   - `PUT(‘/api/recipes/:recipe_id/comments/:id/’)`
    - dislike comment 
 
 **7. Article Action**    
 
 **state** 
-- article_list: list of article object(title, item, images, content, price, sale-filter, purpose-filter, region, done ) 
+- article_list: list of article object(`{id:int, title:string, item:string, images:[image, …], content:string, price:string, sale-filter:string, purpose-filter:string, region:string, done:boolean}`) 
 
 **action**
 - getArticleList() 
-   - GET (‘/api/articles/’)  
+   - `GET (‘/api/articles/’)`  
 get all the article list from the backend data.(show only when ‘is_done’ attribute is false).
 - getArticle(id:number)  
-   - GET(‘/api/articles/:id/’) 
+   - `GET(‘/api/articles/:id/’)` 
    - get specific article info 
 - searchRecipe(keyword:string) 
 get filtered recipe list which contains the contents the user typed in.
-- createArticle(title:string, item:string, images:list of images, content:string, sale:string, purpose:string) 
-   - POST(‘/api/articles/’) 
+- createArticle(title:string, item:string, price:string images:list of images, content:string, sale:string, purpose:string) 
+   - `POST(‘/api/articles/’)` 
    - create a new article
 - deleteArticle(id:number) 
-   - DELETE(‘/api/articles/:id/’)
+   - `DELETE(‘/api/articles/:id/’)`
    - delete specific article.
-- editArticle(title:string, item:string, images:list of images, content:string, sale:string, purpose:string, done:boolean)
-   - PUT (‘/api/articles/:id/’) 
+- editArticle(title:string, item:string, price:string images:list of images, content:string, sale:string, purpose:string, done:boolean)
+   - `PUT (‘/api/articles/:id/’)` 
    - edit specific article with the given Article information
 - likeArticle(id:number) 
-   - PUT(‘/api/articles/:id/like’)
+   - `PUT(‘/api/articles/:id/like’)`
    - toggle like count for like and dislike the article
 
 **8. Machine Learning Action**   
@@ -596,16 +596,16 @@ get filtered recipe list which contains the contents the user typed in.
 
 **action**
 - getIngredients(recipe_content: string)
-   - GET(‘/api/extract/ingredient’)
+   - `GET(‘/api/extract/ingredient’)`
    - recommend ingredients for the recipe using machine learning api(word2Vec)
 - getFoodCategory(food_name:string, food_image: images)
-   - GET(‘/api/extract/foodcategory’)
+   - `GET(‘/api/extract/foodcategory’)`
    - recommend food category for the recipe using machine learning api(food-types-detection, food-group-detection: www.logmeal.es)
 - getHashTag(food_name:string, food_image:images, recipe_content:string)
-   - GET(‘/api/extract/hashtag’)
+   - `GET(‘/api/extract/hashtag’)`
    - recommend hashtag for the recipe using machine learning api 
 - getRegion(range:number) 
-   - GET('/api/extract/region')
+   - `GET('/api/extract/region')`
    - get region information(gu, dong) by kakako map api
 
 ## 2. Backend API
