@@ -215,7 +215,7 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 + onClickLogo() – redirect to “My Fridge” page.
 + onClickRegionSearch(dong-name:string) - search region.
-+ onClickRangeSet(range:number) – set regional range.
++ onClickRangeSet(range:number) – call GET 'extract/region' api. set regional range.
 + onClickRegionConfirm(gu-name:string, dong-name:string, range:number) – call POST 'users/:id/region' api. save regional information of user. Redirect to “My Fridge” page.
 
 
@@ -597,13 +597,16 @@ get filtered recipe list which contains the contents the user typed in.
 **action**
 - getIngredients(recipe_content: string)
    - GET(‘/api/extract/ingredient’)
-   - recommend ingredients for the recipe using machine learning api 
+   - recommend ingredients for the recipe using machine learning api(word2Vec)
 - getFoodCategory(food_name:string, food_image: images)
    - GET(‘/api/extract/foodcategory’)
-   - recommend food category for the recipe using machine learning api
+   - recommend food category for the recipe using machine learning api(food-types-detection, food-group-detection: www.logmeal.es)
 - getHashTag(food_name:string, food_image:images, recipe_content:string)
    - GET(‘/api/extract/hashtag’)
    - recommend hashtag for the recipe using machine learning api 
+- getRegion(range:number) 
+   - GET('/api/extract/region')
+   - get region information(gu, dong) by kakako map api
 
 ## 2. Backend API
 Following chart shows the RESTful APIs specifications. We used the models we discussed in the MVC architecture section.
@@ -633,6 +636,7 @@ Following chart shows the RESTful APIs specifications. We used the models we dis
 | **ML**         | */extract/ingredients*                    | get ingredient list         |                         |                           |                             |
 |                | */extract/foodcategory*                   | get food category           |                         |                           |                             |
 |                | */extract/hashtag*                        | get hashtag list            |                         |                           |                             |
+|                | */extract/region*                         | get region                  |                         |                           |                             |
 
 
 ## Implementation Plan
