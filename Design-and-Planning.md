@@ -199,623 +199,437 @@ The diagram above shows the relation between the views(frontend) and the models(
 ## 1. Frontend Design
 ### 1.1. Frontend Relation
 ![Frontend_Relation](https://user-images.githubusercontent.com/59638528/97799178-c19a6200-1c6f-11eb-8839-359253e3b161.png)
+
 ### 1.2. Click Event
 ![Click_Event](https://user-images.githubusercontent.com/59638528/97799261-41c0c780-1c70-11eb-97e8-3901fee590b4.png)
 ### 1.3. Frontend Algorithm
-### [Components]
+## **[Components]**
 
-**1. Signup**       
+**1. Signup**    
 
-\- onClickLogo() – redirect to Fridge page.
++ onClickLogo() – redirect to Fridge page.
++ onClickSignUp(username: string, name: string, password: string, date-of-birth: string, email: string) – call POST ‘signup’ api. Make a new user. If id is already exists, alert “this id already exists”. If sign up is successful, redirect to “Regional Setting” page. 
 
-\- onClickSignUp(username: string, name: string, password: string, date-of-birth: string, email: string) – Make a new user. If user-id is already exists, alert “this id already exists”. If sign up is successful, redirect to “Regional Setting” page. 
-
- 
 
 **2. RegionalSetting**
 
-\- onClickLogo() – redirect to “My Fridge” page.
++ onClickLogo() – redirect to “My Fridge” page.
++ onClickRegionSearch(dong-name:string) - search region.
++ onClickRangeSet(range:number) – set regional range.
++ onClickRegionConfirm(gu-name:string, dong-name:string, range:number) – call POST 'users/:id/region' api. save regional information of user. Redirect to “My Fridge” page.
 
-\- onClickRangeSet(range-range: number) – set regional range.
-
-\- onClickRegionConfirm() – save regional information of user. Redirect to “My Fridge” page.
-
- 
 
 **3. Login**
 
-\- onClickLogo() – redirect to “My Fridge” page.
++ onClickLogo() – redirect to “My Fridge” page.
++ onClickLogin(username:string, password:string) – call POST 'login' api. Login to 냉파. If id or password is wrong, alert “id or password is wrong”. If login is successful, redirect to “My Fridge” page.
 
-\- onClickLogin(user_id: string, password: string) – Login to 냉파. If id or password is wrong, alert “id or password is wrong”. If login is successful, redirect to “My Fridge” page.
-
- 
 
 **4. Mypage**
 
-\- onClickMyInfoTab() – redirect to “My Info” page.
++ onClickMyInfoTab() – redirect to “My Info” page.
++ onClickMyRecipeTab() – redirect to “My Recipe” page.
++ onClickNotificationTab() – redirect to “My Notification” page.
++ onClickChatRoomListTab() – redirect to “My Chatroom List” page.
 
-\- onClickMyRecipeTab() – redirect to “My Recipe” page.
-
-\- onClickNotificationTab() – redirect to “My Notification” page.
-
-\- onClickChatRoomListTab() – redirect to “My Chatroom List” page.
-
- 
 
 **5. UserInfo**
 
-\- onClickUserInfoEdit() – redirect to “Edit My Information” page.
-
-\- onClickPasswordChange() – redirect to “Change Password” page. 
-
- 
++ onClickUserInfoEdit() – redirect to “Edit My Information” page.
++ onClickPasswordChange() – redirect to “Change Password” page. 
 
 **6. EditUserInfo**
 
-\- onClickConfirm() – call PUT ‘users/:id’ api. Reflect the modified user information to the database. Then redirect to “My Information” page.
-
- 
++ onClickConfirmEditUser(name:string, date_of_birth:string, email:string, gu-name:string, dong-name:string, range:number, password:string, profile-image:image) – call PUT ‘users/:id’ api. Reflect the modified user information to the database. Then redirect to “My Information” page.
 
 **7. ChangePassword**
 
-\- onClickConfirm() – call PUT ‘users.:id’ api. Reflect the modified user’s password to the database. Then redirect to “My Information” page. 
-
- 
++ onClickConfirmPassword(password:string) – call PUT ‘users/:id’ api. Reflect the modified user’s password to the database. Then redirect to “My Information” page. 
 
 **8. UserRecipe**
 
-\- onClickRecipeDetail() - redirect to “Recipe Detail” page. 
++ onClickRecipeDetail(id:number) - call GET 'recipes/:id' api. redirect to “Recipe Detail” page. 
 
- 
 
 **9. UserNotification**
 
-\- onClickNotification() – redirect to the page related to the designated notification. If the related page is deleted, pop up an alert that says “The page is deleted”.
++ onClickNotification(id:number) – call GET 'recipes/:id' api or GET 'articles/:id' api. redirect to the page related to the designated notification. If the related page is deleted, pop up an alert that says “The page is deleted”.
 
 **10. ChatRoomList**
 
-\- onClickChatRoom() – redirect to “Chat Detail” page, which is the page that shows chatting records with the designated user.
++ onClickChatRoom(id:number) – call GET 'users/:user_id/chatrooms/:id) api. redirect to “Chat Detail” page, which is the page that shows chatting records with the designated user.
 
- 
 
 **11. ChatDetail**
 
-\- onClickSendChat() – call PUT ‘chatrooms/:id’ api. Send a new message to the designated user and store it to the database to manage the chatting records. 
-
-\- onClickUserProfile() – call GET ‘/users/:id” api. Show the designated user’s profile.
-
-\- onClickBackToChatRoomList() – redirect to “Chatroom List” page.
++ onClickSendChat(id:number, chat:string) – call PUT ‘users/:id/chatrooms/:id’ api. Send a new message to the designated user and store it to the database to manage the chatting records. 
++ onClickProfileDetail(id:number) – call GET ‘users/:id” api. Show the designated user’s profile.
++ onClickBackToChatRoomList() – redirect to “Chatroom List” page.
 
  
 
 **12. Fridge**
 
-\- onClickAddIngredientToFridge() – call PUT ‘fridge/:id’. Add ingredients to the user’s fridge and reflect it to the database.
-
-\- onClickDeleteIngredientFromFridge() - call PUT ‘fridge/:id’. Delete the selected ingredient from the user’s fridge and reflect it to the database.
-
-\- onClickPrevFridge() – call GET ‘fridge/:id’. If the page cannot show all the ingredients in the user’s fridge in one page, this handler is used to show some elements of the ingredient array of the user’s fridge.
-
-\- onClickNextFridge() – call GET ‘fridge/:id’. If the page cannot show all the ingredients in the user’s fridge in one page, this handler is used to show some elements of the ingredient array of the user’s fridge.
++ onClickDeleteIngredientFromFridge(id:number) - call DELETE ‘users/:user_id/fridge/:id’. Delete the selected ingredient from the user’s fridge and reflect it to the database.
++ onClickPrevFridge() – If the page cannot show all the ingredients in the user’s fridge in one page, this handler is used to show some elements of the ingredient array of the user’s fridge.
++ onClickNextFridge() – If the page cannot show all the ingredients in the user’s fridge in one page, this handler is used to show some elements of the ingredient array of the user’s fridge.
 
  
 
 **13. RecipeList** 
 
-\- onClickRecipeDetail(recipe_id: number) – open “Recipe Detail” page with the given recipe_id. 
++ onClickRecipeDetail(recipe_id: number) – call GET 'recipes/:id' api. open “Recipe Detail” page with the given recipe_id. 
++ onClickMostRecentFilter() – sort recipes by registered time.
++ onClickMostPopularFilter() – sort recipes by clicked times.
++ onClickMostRecommendFilter() – sort recipes by number of likes
++ onClickCreateRecipe() – redirect to “Create Recipe” page.
++ onClickSearchRecipe(keyword:string) – show recipes filtered by user input for search.
++ onClickPrevPage() – show the previous 10 pages.
++ onClickNextPage() – show the next 10 pages.
++ onClickPageNumber(page: number) – show more recipes in that page.
 
-\- onClickMostNewestFilter() – sort recipes by registered time.
-
-\- onClickMostPopularFilter() – sort recipes by clicked times.
-
-\- onClickMostRecommendFilter() – sort recipes by number of likes
-
-\- onClickCreateButton() – redirect to “Create Recipe” page.
-
-\- onClickSearchRecipe() – show recipes filtered by user input for search.
-
-\- onClickPrevPage() – show the previous 10 pages.
-
-\- onClickNextPage() – show the next 10 pages.
-
-\- onClickPageNumber() – show more recipes in that page.
-
- 
 
 **14. RecipeDetail**
 
-\- onClickPrevImage() – show more photos on left side.
-
-\- onClickNextImage() – show more photos on right side.
-
-\- onClickImageDetail() – show the detailed image.
-
-\- onClickRecipeLike(recipe_id: number) – increments like with given recipe_id.
-
-\- onMouseOverButton(recipe_id: number or comment_id: number) – show the choices for the author to edit or delete the corresponding recipe.
-
-\- onClickEditRecipe(recipe_id: number) – redirect to “Edit Recipe” page with the given recipe_id.
-
-\- onClickDeleteRecipe(recipe_id: number) – delete recipe with the given recipe_id.
-
-\- onClickArticleButton(article_id: number) – redirect to “Article Detail” page with given article_id.
-
-\- onClickCreateComment (id: string, password: string, content: string) – post comment with content.
-
- 
++ onClickPrevImage() – show more photos on left side.
++ onClickNextImage() – show more photos on right side.
++ onClickImageDetail() – show the detailed image.
++ onClickRecipeLike(id: number) – call PUT 'recipes/:id' api. increments like with given recipe_id.
++ onMouseOverButtons() – show the choices for the author to edit or delete the corresponding recipe.
++ onClickEditRecipe(id: number) – redirect to “Edit Recipe” page with the given recipe_id.
++ onClickDeleteRecipe(id: number) – call DELETE 'recipes/:id' api. delete recipe with the given recipe_id.
++ onClickRecipeDetail(id: number) – call GET 'recipes/:id' api. redirect to “Article Detail” page with given article_id.
++ onClickCreateComment (id: number, content: string) – call POST 'recipes/:id/comments' api. post comment with content.
 
  
 
 **15. Create/Edit Recipe**
 
-\- onClickAddImage() – add Recipe Image 
++ onClickAddImage() – add Recipe Image 
++ onClickDeleteImage() – delete Recipe Image
++ onClickBackToRecipeList() – redirect to the Recipe List page. If the user hits the button, an alert pops up that warns that the content could be lost. If the user accepts the confirmation, then the user is redirected to the recipe list page and if the user dismisses the confirmation, then the user stays on the create recipe page. 
++ onClickExtractIngredient (food_name:string, recipe_content:string, cook_time:string, food_image: images) – call GET 'extract/ingredients' api, GET 'extract/foodcategory' api and GET 'extract/hashtag' api for machine learning based recommended food ingredients, food category and hashtags. redirect to the Extract Ingredient page. 
 
-\- onClickDeleteImage(image_id) – delete Recipe Image
-
-\- onClickBackToRecipeList() – redirect to the Recipe List page. If the user hits the button, an alert pops up that warns that the content could be lost. If the user accepts the confirmation, then the user is redirected to the recipe list page and if the user dismisses the confirmation, then the user stays on the create recipe page. 
-
-\- onClickExtractIngredient () – redirect to the Extract Ingredient page. 
-
- 
 
 **16. ExtractIngredient**
 
-**-** onMouseOverFoodCategory() – if the user mouses over the Food Category button, the modal pops up.
++ onMouseOverFoodCategory() – if the user mouses over the Food Category button, the modal pops up.
++ onMouseOverIngredient() - if the user mouses over the Ingredient buttons, the modal pops up and the user can update the contents. 
++ onMouserOverHashTag() - if the user mouses over the Hashtag button, the modal pops up and the user can update the contents. 
++ onClickEditFoodCategory() - if the user clicks on the Food Category button, the modal pops up and the user can update the contents. 
++ onClickEditIngredient() - if the user clicks on the Ingredient button, the modal pops up and the user can update the contents. 
++ onClickEditHashtag() - if the user clicks on the Hashtag button, the modal pops up and the user can update the contents. 
++ onClickCreateRecipe(food_name:string, food_category:string, food_images: list of images, cook_time: string, recipe_content:string, ingredients: list of string, hashtags: list of string) – call POST 'recipes' api. redirect to the Recipe Detail page. 
++ onClickBackToCreateRecipe() – redirect to the Create Recipe page. If the user hits the button, an alert pops up that asks if the user wants to be redirected to the create recipe page. If the user accepts the confirmation, then the user is redirected to the create recipe page, and if the user dismisses the confirmation, then the user stays on the extract ingredient page.
 
-\- onMouseOverIngredient() - if the user mouses over the Ingredient buttons, the modal pops up.
-
-\- onMouserOverHashTag() - if the user mouses over the Hashtag button, the modal pops up.
-
-\- onClickEditFoodCategory() - if the user clicks on the Food Category button, the modal pops up.
-
-\- onClickEditIngredient() - if the user clicks on the Ingredient button, the modal pops up.
-
-\- onClickEditHashtag() - if the user clicks on the Hashtag button, the modal pops up.
-
-\- onClickCreateRecipe() – redirect to the Recipe Detail page. 
-
-**-** onClickBackToCreateRecipe() – redirect to the Create Recipe page. If the user hits the button, an alert pops up that asks if the user wants to be redirected to the create recipe page. If the user accepts the confirmation, then the user is redirected to the create recipe page, and if the user dismisses the confirmation, then the user stays on the extract ingredient page.
-
- 
 
 **17. ArticleList**
 
-**-** onClickBuyTab() – show only the articles of the category ‘for buy’.
++ onClickBuyTab() – show only the articles of the category ‘for buy’.
++ onClickSellTab() – show only the articles of the category ‘for sell’.
++ onClickCreateArticle() – redirect to “Create Article” page.
++ onClickSearchArticle(keyword:string) – show only the articles who has the keyword in her title or content.
++ onClickForSaleFilter()– show only the articles of the category ‘for sale’.
++ onClickForExchangeFilter()– show only the articles of the category ‘for exchange.
++ onClickForShareFilter() – show only the articles of the category ‘for share.
++ onClickLikeFilter() – show only the articles liked by the user .
++ onClickShowMore() – show 12 more articles.
 
-**-** onClickSellTab() – show only the articles of the category ‘for sell’.
-
-**-** onClickCreateArticle() – redirect to “Create Article” page.
-
-**-** onClickSearch() – show only the articles who has the keyword in her title or content.
-
-**-** onClickForSaleFilter()– show only the articles of the category ‘for sale’.
-
-**-** onClickForExchangeFilter()– show only the articles of the category ‘for exchange.
-
-**-** onClickForShareFilter() – show only the articles of the category ‘for share.
-
-**-** onClickLikeFilter() – show only the articles liked by the user .
-
-**-** onClickShowMore() – show 12 more articles.
-
- 
 
 **18. ArticleDetail**
 
-**-** onClickPrevImage() – change the current image to the previous one if it exists.
-
-**-** onClickNextImage() – change the current image to the next one if it exists
-
-**-** onClickChat() – call POST “chatrooms” if proper chatroom doesn’t exist. Redirect to the chatroom page.
-
-**-** onClickArticleLike() – ddd the current article to the user’s liked list and reflect it to database.
-
-**-** onClickDone() – call PUT “articles/:id” api and redirect to “Article List” page.
-
-**-** onClickEditArticle() – redirect to “Edit Article” page of the current article.
-
-**-** onClickDeleteArticle() – call DELETE ‘articles/:id’ api and redirect to “Article List” page.
-
- 
++ onClickPrevImage() – change the current image to the previous one if it exists.
++ onClickNextImage() – change the current image to the next one if it exists
++ onClickChat(user_id:number) – call POST 'users/:id/chatrooms' api, if proper chatroom doesn’t exist. call GET 'users/:id/chatrooms' api and search the chatroom and redirect to the chatroom page.
++ onClickArticleLike(id:number) – the current article to the user’s liked list and reflect it to database.
++ onClickDone(done: boolean) – call PUT 'articles/:id' api and redirect to “Article List” page.
++ onClickEditArticle() – redirect to “Edit Article” page of the current article.
++ onClickDeleteArticle(id:number) – call DELETE ‘articles/:id’ api and redirect to “Article List” page.
++ onClickProfileDetail(id:number) – call GET ‘/users/:id” api. Show the designated user’s profile.
 
 **19. Create/Edit Article**
 
-**-** onClickCreateArticle() – call POST ‘articles’ api(or PUT ‘articles/:id’ if Edit Article) and redirect to “Article Detail” page of the newly created article.
-
-**-** onClickAddImage() – the modal for uploading new image pops up.
-
-**-** onClickDeleteImage() – selected image removed from the state.
-
-**-** onClickBuy() – set state ‘isForBuy’ true, ‘isForSell’ false.
-
-**-** onClickSell() – set state ‘isForSell’ true, ‘isForBuy’ false.
-
-**-** onClickForSale() – set state ‘isForSale’ true.
-
-**-** onClickForExchange() - set state ‘isForExchange’ true.
-
-**-** onClickForShare() - set state ‘isForShare’ true.
-
- 
++ onClickCreateArticle(title:string, item:string, images:list of images, content:string, sale:string, purpose:string) – call POST ‘articles’ api(or PUT ‘articles/:id’ if Edit Article) and redirect to “Article Detail” page of the newly created article.
++ onClickAddImage() – the modal for uploading new image pops up.
++ onClickDeleteImage() – selected image removed from the state.
++ onClickForBuy() – set state ‘isForBuy’ true, ‘isForSell’ false.
++ onClickForSell() – set state ‘isForSell’ true, ‘isForBuy’ false.
++ onClickForSale() – set state ‘isForSale’ true.
++ onClickForExchange() - set state ‘isForExchange’ true.
++ onClickForShare() - set state ‘isForShare’ true.
 
 **20. AddIngredient**
 
-\- onClickAddIngredient() – call POST ‘/users/:user_id/ingredient/:id’.
++ onClickAddIngredientToFridge(ingredient:string, category:string) – call POST ‘users/:user_id/fridge’ api. Add ingredients to the user’s fridge and reflect it to the database.
++ onClickDeleteIngredient() – delete search keyword of ingredient.
++ onClickSearchIngredient(ingredient:string) – search for specific ingredient the user typed in.
 
-\- onClickDeleteIngredient() – call DELETE ‘/users/:user_id/ingredient/:id’.
-
-\- onClickSearchIngredient() – call GET ‘/recipes/:id/ingredients’.
-
-
-
-### [Subcomponents]
+**[Subcomponents]**
 
 **1. Comment**
 
-\- onClickCreateRecomment(content: string) – create comment with given recipe id.
++ onClickCreateRecomment(recipe_id: number, id: number, content: string) – call POST 'recipes/:recipe_id/comments/:id/create' api. create comment with given recipe id.
++ onClickEditComment() – show textarea so that the user can edit comment.
++ onConfirmEditComment(recipe_id: number, comment_id: number, comment:string) - call PUT 'recipes/:recipe_id/comments/:id' api. edit comment with given content.
++ onClickDeleteComment(recipe_id: number, id: number) – call DELET 'recipes/:recipe_id/comments/:id' api. the user can delete comment.
++ onClickCommentLike(recipe_id: number, id: number) – call PUT 'recipes/:recipe_id/comments/:id' api. toggle “Like” with given the comment_id.
++ onClickCommentDisLike(recipe_id: number, id: number) – call PUT 'recipes/:recipe_id/comments/:id' toggle “Dislike” with given the comment_id. 
 
-\- onClickEditComment(recipe_id: number, comment_id: number) – show textarea so that the user can edit comment.
-
-\- onClickDeleteComment(recipe_id: number, comment_id: number) – show textarea so that the user can delete comment.
-
-\- onClickCommentLike(recipe_id: number, comment_id: number) – increment “Like” with given the comment_id.
-
-\- onClickCommentDisLike(recipe_id: number, comment_id: number) – increment “Dislike” with given the comment_id. 
-
- 
 
 **2. Hashtag**
 
-\- onClickHashtag() – the user can edit hashtag.
++ onClickHashtag(hashtags:list of string) – the user can edit hashtag.
 
- 
 
 **3. Navigation**
 
-\- onClickLogo() – navigate to “My Fridge” page.
++ onClickLogo() – navigate to “My Fridge” page.
++ onClickNotificationTab() – navigate to “Notification” page.
++ onClickMyPageTab() – navigate to “My Page” page.
++ onClickLogoutTab() – call POST 'logout' api. logout.
 
-\- onClickNotificationTab() – navigate to “Notification” page.
-
-\- onClickMyPageTab() – navigate to “My Information” page.
-
-\- onClickLogoutTab() – logout.
-
- 
 
 **4. Header**
 
-\- onClickFridgeTab() – navigate to “My Fridge” page.
++ onClickFridgeTab() – navigate to “My Fridge” page.
++ onClickRecipeTab() – navigate to “Recipe List” page.
++ onClickBoardTab() – navigate to “Article List” page.
 
-\- onClickRecipeTab() – navigate to “Recipe List” page.
-
-\- onClickBoardTab() – navigate to “Article List” page.
-
- 
-
- 
 
 **5. TodayIngredient**
 
-\- onClickDeleteTodayIngredient() - delete the selected ingredient from the user’s Today’s Ingredient. 
-
-\- onClickAddTodayIngredient() – add the selected ingredient to the user’s Today’s Ingredient.
-
- 
++ onClickDeleteTodayIngredient(id:number) - call PUT 'users/:user_id/fridge/:id' api. delete the selected ingredient from the user’s Today’s Ingredient. 
++ onClickAddTodayIngredient(id:number) – call PUT 'users/:user_id/fridge/:id' api. add the selected ingredient to the user’s Today’s Ingredient.
 
 **6. TodayRecipe**
 
-\- onClickProfileDetail() – call GET ‘/users/:id” api. Show the designated user’s profile.
-
- 
++ onClickRecipeDetail(id:number) – call GET 'recipes/:id' api. redirect to “Recipe Detail” page of the selected recipe. 
 
 **7. TodayStar**
 
-\- onClickRecipeDetail() – redirect to “Recipe Detail” page of the selected recipe. 
-
- 
++ onClickProfileDetail(id:number) – call GET ‘/users/:id' api. Show the designated user’s profile.
 
 **8. Article**
 
-**-** onClickArticleDetail() – redirect to “Article Detail” page of the selected article.
++ onClickArticleDetail(id:number) – call GET 'articles/:id' api. redirect to “Article Detail” page of the selected article.
 ### 1.4. Redux Reducers
 ![Redux_Reducers](https://user-images.githubusercontent.com/59638528/97799205-f1e20080-1c6f-11eb-84ea-8e96e1110ef3.png)
+
 ### 1.5. Redux Action Creators
-**1. User Action**
+**1. User Action**    
 
-**[state]**
+**state**    
+- logged_user : user object(id, username, name, password, date of birth, email, profile_image, gu-name, dong-name, range)
+- selected_user: user object(the designated user’s profile) 
+- today_star: list of user object
+- notification: list of notification object of logged user    
 
-\-logged_user : user object(id, username, password, name, email, date of birth, profile_image, notification, region: gu-name, dong-name, range)
+**action**
+- signup(username: string, name: string, password: string, date-of-birth: string, email: string)
+   - POST(‘/api/signup/’) 
+   - create new user with username, name, password, email, date of birth
+- setRegion(gu-name:string, dong-name:string, range:number) 
+   - POST(‘/api/users/:id/region)’ 
+   - set region info of user with ‘gu-name’, ‘dong-name’ and ‘range’ info 
+- login(username:string, passoword:string) 
+   - POST(‘/api/login/’) 
+   - login with given username and password 
+- logout() 
+   - POST(‘/api/logout/’) 
+   - logout
+- getUserProfile(id:number) 
+   - GET(‘/api/users/:id’) 
+   - get specific user info 
+- editUser(name:string, date-of-birth:string, email:string, gu-name:string, dong-name:string, range: number, password:string, profile-image:image) 
+   - PUT(‘/api/users/:id/’)  
+   - edit user information with ‘name’, ‘date of birth’, ‘email’, ‘gu-name’, ‘dong-name’, ‘range’, ‘profile-image’ and ‘password’. 
+- changePassword(password: password) 
+   - PUT(‘/api/users/:id/’)
+   - change user’s password
+- getNotifications(id:number) 
+   - GET(‘/api/users/:id/notification’) 
+   - get user notifications
 
-\- selected_user: user object( for clicking the user profile) 
+**2. Chatroom Action**   
 
-users: list of user object
+**state**
+- chatroom_list: list of chatroom object (chatmember, chat message, recipe id)
+- chat_detail: chatroom object 
 
-\- today_star: list of user object
+**action**
+- getChatRoomList() 
+   - GET (‘/api/users/:id/chatrooms/’)  
+   - get all the chatroom list from the backend data.
+- getChatRoom(id:number) 
+   - GET(‘/api/users/:user_id/chatrooms/:id/’) 
+   - get specific chatroom info 
+- createChatRoom(user_id: number) 
+   - POST(‘/api/users/:id/chatrooms/)  
+   - create new chatroom with specific user id argument.
+- sendChat(id:number, chat: string) 
+   - PUT (‘/api/users/:user_id/chatrooms/:id) 
+   - edit specific chatroom with the given chat information
 
-**[action]**
+**3. Fridge Action**     
 
-- signup(user: list of string) POST(‘/api/signup/’) 
+**state** 
+- ingredient_list: list of ingredient object(ingredient, category) 
+- user_ingredients: list of ingredients in user’s fridge
+- searched_ingredients: list of ingredients(the result of search ingredient action)
 
-  : create new user with username, name, password, email, date of birth, profile_image.
-
-- setRegion(gu-name:string, dong-name:string, range:string) POST(‘/api/users/:id/region)’ 
-
-  : set region info of user with ‘gu-name’, ‘dong-name’ and ‘range’ info 
-
-- login(username:string, passoword:string) POST(‘/api/login/’) 
-
-  : login with given username and password 
-
-- logout() POST(‘/api/logout/’) 
-
-  : logout
-
-- getUserList() GET(‘/api/users/’) 
-
-  : get userlists 
-
-- getUser(id:number) GET(‘/api/users/:id’) 
-
-  : get specific user info 
-
-- editUser(userInfo: list of string) PUT(‘/api/users/:id/’) 
-
-  : edit user information with name, email, date of birth, profile_image, region info of user with ‘gu-name’, ‘dong-name’ and ‘range’ info 
-
-- changePassword(password: password) PUT(‘/api/users/:id/’)
-
-  : change user’s password
-
-- getNotifications(id:number) GET(‘/api/users/:id/notification’) 
-
-  : get user notifications 
-
- 
-
-**2. Fridge Action**
-
-**[state]**
-
-\- ingredients: list of ingredient object(name, category) 
-
-\- user_ingredients: list of ingredients in user’s fridge
-
-\- searched_ingredients: list of ingredients(the result of search action)
-
-**[action]**
-
-- getFridge(id:number) GET(‘/api/users/:id/fridge/’) 
-
-  : get Fridge Information of logged user 
-
-- addIngredientToFridge (name:string, category:string) POST(‘/api/users/:id/fridge/’) 
-
-  : add new ingredient (name and category) to logged user’s fridge
-
-- deleteIngredientFromFridge (id: number) DELETE(‘/api/users/:user_id/fridge/:id’) 
-
-  : delete specific ingredient from logged user’s fridge 
-
+**action**
+- getFridge(id:number) 
+   - GET(‘/api/users/:id/fridge/’) 
+   - get Fridge Information of logged user  
+- addIngredientToFridge (ingredient:string, category:string) 
+   - POST(‘/api/users/:id/fridge/’) 
+   - add new ingredient with food category to logged user’s fridge
+- deleteIngredientFromFridge (id: number) 
+   - DELETE(‘/api/users/:user_id/fridge/:id’) 
+   - delete specific ingredient from logged user’s fridge 
 - searchIngredient(ingredient: string) 
+   - search for specific ingredient the user typed in and return the target ingredient
+- toggleTadayIngredient(id: number) 
+   - PUT(‘/api/users/:user_id/fridge/:id’)
+   - toggle today’s Ingredient attribute of ingredient. This action is called when the user clicks on addTodayIngredient button or deleteTodayIngredient button. 
+
+**4. Recipe Action**   
+
+**state**
+- today_recipe: list of recipe object (food name, food category, food images, cook time, recipe content, ingredients, hashtags)
+- recipe_list: list of recipe object
+- my_recipes: list of recipe object
+- selected_recipe: recipe object
+- searched_recipes: list of recipe object 
+
+**action**
+- getRecipeList() 
+   - GET (‘/api/recipes/’)
+   - get all the recipe list from the backend data.
+- getRecipe(id:number)  
+   - GET(‘/api/recipes/:id/’)  
+   - get specific recipe info and save it to the ‘selected_recipe’ state.
+- searchRecipe(keyword:string) 
+   - get filtered recipe list which contains the contents the user typed in.
+- createRecipe(food_name:string, food_category:string, food_images: list of images, cook_time: string, recipe_content:string, ingredients: list of string, hashtags: list of string) 
+   - POST(‘/api/recipes/’)  
+   - create new recipe with food name, food category, food images, cook time, recipe content, necessary ingredients, and hashtags.
+- editRecipe(food_name:string, food_category:string, food_images: list of images, cook_time: string, recipe_content:string, ingredients: list of string, hashtags: list of string)
+   - PUT (‘/api/recipes/:id/’) 
+   - edit specific recipe with the given recipe information.
+- deleteRecipe(id:number) 
+   - DELETE(‘/api/recipes/:id/’)
+   - delete specific recipe.
+- likeRecipe(id:number) 
+   - PUT(‘/api/recipes/:id/like’)
+   - toggle like count for like and dislike the recipe
+
+**5. Ingredient Action**   
+
+**state** 
+- today_ingredient: list of ingredient object(name, category, quantity)
+- ingredient_list: list of ingredient object
+
+**action**
+- getIngredientList() 
+   - GET (‘/api/Ingredients/’)  
+   - get all the ingredients from the backend data.
+
+**6. Comment Action**   
+
+**state** 
+- comments: list of comment object(id, content, recomment)    
+
+**action**
+- getCommentList(recipe: string) 
+   - GET (‘/api/recipes/:id/comments/’)  
+   - get all the comment list from the backend data 
+- createComment(id:number, content: string) 
+   - POST(‘/api/recipes/:id/comments/’) 
+   - create new comment with content input
+- deleteComment(recipe_id:number, id:number) 
+   - DELETE(‘/api/recipes/:recipe_id/comments/: id/’)
+   - delete specific Comment.
+- editComment(recipe_id: number, id: number, comment:string,) 
+   - PUT(‘/api/recipes/:recipe_id/comments/: id/’)
+   - edit specific comment with the given comment information
+- likeComment(recipe_id:number, id:number) 
+   - PUT(‘/api/recipes/:recipe_id/comments/:id/’)
+   - like comment 
+- dislikeComment(recipe_id:number,, id:number) 
+   - PUT(‘/api/recipes/:recipe_id/comments/:id/’)
+   - dislike comment 
+
+**7. Article Action**    
+
+**state** 
+- article_list: list of article object(title, item, images, content, price, sale-filter, purpose-filter, region, done ) 
+
+**action**
+- getArticleList() 
+   - GET (‘/api/articles/’)  
+get all the article list from the backend data.(show only when ‘is_done’ attribute is false).
+- getArticle(id:number)  
+   - GET(‘/api/articles/:id/’) 
+   - get specific article info 
+- searchRecipe(keyword:string) 
+get filtered recipe list which contains the contents the user typed in.
+- createArticle(title:string, item:string, images:list of images, content:string, sale:string, purpose:string) 
+   - POST(‘/api/articles/’) 
+   - create a new article
+- deleteArticle(id:number) 
+   - DELETE(‘/api/articles/:id/’)
+   - delete specific article.
+- editArticle(title:string, item:string, images:list of images, content:string, sale:string, purpose:string, done:boolean)
+   - PUT (‘/api/articles/:id/’) 
+   - edit specific article with the given Article information
+- likeArticle(id:number) 
+   - PUT(‘/api/articles/:id/like’)
+   - toggle like count for like and dislike the article
+
+**8 Machine Learning Action**   
+
+**state**
+- ingredients: list of ingredient    
+- food_category: string    
+- hashtags: list of hashtag       
+
+**action**
+- getIngredients(recipe_content: string)
+   - GET(‘/api/extract/ingredient’)
+   - recommend ingredients for the recipe using machine learning api 
+- getFoodCategory(food_name:string, food_image: images)
+   - GET(‘/api/extract/foodcategory’)
+   - recommend food category for the recipe using machine learning api
+- getHashTag(food_name:string, food_image:images, recipe_content:string)
+   - GET(‘/api/extract/hashtag’)
+   - recommend hashtag for the recipe using machine learning api 
 
-  : search for specific ingredient the user typed in and return the target ingredient
-
-- toggleTadayIngredient(id: number) PUT(‘/api/users/:user_id/fridge/:id’)
-
-  : toggle today’s Ingredient attribute of ingredient. This action is called when the user clicks on addTodayIngredient button or deleteTodayIngredient button.
-
- 
-
-**3. Recipe Action**
-
-**[state]**
-
-\- today_recipe: list of recipe object (food name, food category, recipe content, ingredients, hashtags)
-
-\- recipe_list: list of recipe object
-
-\- my_recipe: list of recipe object
-
-\- selected_recipe: recipe object
-
-\- searched_list: list of recipe object
-
-**[actions]**
-
-- getRecipeList() GET (‘/api/recipes/’)
-
-  : get all the recipe list from the backend data.
-
-- getRecipe(id:number) GET(‘/api/recipes/:id/’) 
-
-  : get specific recipe info and save it to the ‘selected_recipe’ state.
-
-- searchRecipe(keyword:string)
-
-  : get filtered recipe list which contains the contents the user typed in.
-
-- createRecipe(recipe: list of string) POST(‘/api/recipes/’) 
-
-  : create new recipe with food name, food category, recipe content, necessary ingredients, and hashtags.
-
-- editRecipe(recipe: list of string): PUT (‘/api/recipes/:id/’) 
-
-  : edit specific recipe with the given recipe information.
-
-- deleteRecipe(id:number) DELETE(‘/api/recipes/:id/’)
-
-  : delete specific recipe.
-
-- likeRecipe(id:number) PUT(‘/api/recipes/:id/’)
-
-  : toggle like count for like and dislike the recipe
-
- 
-
-**4. Ingredient Action**
-
-**[state]**
-
-\- today_ingredient: list of ingredient object(name, category, quantity)
-
-**[action]**
-
-- getIngredientList() GET (‘/api/recipes/:rid/Ingredients/’) 
-
-  : get all the ingredients from the backend data.
-
-- addIngredient(ingredient:list of string) POST(‘/api/recipe/:recipe_id/ingredients/’) 
-
-  : add new Ingredient with category and quantity information.
-
-- getIngredient(id:number) GET(‘/api/recipe/:recipe_id/ingredients/:id/’) 
-
-  : get specific Ingredient info 
-
-- editIngredient(ingredient: list of string): PUT(‘/api/recipe/:recipe_id/ingredients/:id/’) 
-
-  ­: edit specific Ingredient with the given Ingredient information 
-
-- deleteIngredient(id:number) DELETE(‘/api/recipe/:recipe_id/ingredients/:id/’) 
-
-  : delete specific Ingredient.
-
- 
-
-**5. Comment Action**
-
-**[state]**
-
-\- recipe_comments: list of comment object(content, recipe)
-
-\- article_comments: list of comment object
-
-**[action]**
-
-- getCommentList(recipe: string) GET (‘/api/recipes/:id/comments/’) 
-
-  : get all the comment list from the backend data(recipe is either ‘recipe’ or ‘article’) 
-
-- getComment(recipe:string, id:number) GET(‘/api/recipes/:recipe_id/comments/:id/’) 
-
-  : get specific comment info 
-
-- createComment(recipe:string, comment: list of string) POST(‘/api/recipes/:id/comments/’) 
-
-  : create new comment with content input
-
-- deleteComment(recipe:string, id:number) DELETE(‘/api/recipes/:recipe_id/comments/:id/’)
-
-  : delete specific Comment.
-
-- editComment(recipe:string, comment: list of string) PUT(‘/api/recipes/:recipe_idcomments/:id/’)
-
-  : edit specific comment with the given comment information
-
-- likeComment(recipe:string, id:number) PUT(‘/api/recipes/:recipe_id/comments/:id/’)
-
-  : like comment 
-
-- dislikeComment(recipe:string, id:number) PUT(‘/api/recipes/:recipe_id/comments/:id/’)
-
-  : dislike comment 
-
- 
-
-**6. Article Action**
-
-**[state]** 
-
-\- article_list_for_buy: list of article objec(title, content, item, price, images, sale filter, purpose filter, region, done ) 
-
-\- recipe_list_for_sell: list of article object
-
-**[action]**
-
-- getArticleList() GET (‘/api/articles/’) 
-
-  : get all the article list from the backend data.
-
-- getArticle(id:number) GET(‘/api/articles/:id/’) 
-
-  : get specific article info 
-
-- searchRecipe(keyword:string)
-
-  : get filtered recipe list which contains the contents the user typed in.
-
-- createArticle(Article: list of string) POST(‘/api/articles/’) 
-
-  : create a new article
-
-- deleteArticle(id:number) DELETE(‘/api/articles/:id/’)
-
-  : delete specific article.
-
-- editArticle(article: list of string): PUT (‘/api/articles/:id/’) 
-
-  : edit specific article with the given Article information
-
-- likeRecipe(id:number) PUT(‘/api/articles/:id/’)
-
-  : toggle like count for like and dislike the article
-
- 
-
-**7. Chatroom Action**
-
-**[state]**
-
-\- chatrooms: list of chatroom object (chat objects)
-
-\- chat_detail: chatroom object 
-
-**[actions]**
-
-- getChatRoomList() GET (‘/api/users/:id/chatRooms/’) 
-
-  : get all the chatroom list from the backend data.
-
-- getChatRoom(id:number) GET(‘/api/users/:id/chatRooms/:id/’) 
-
-  : get specific chatroom info 
-
-- createChatRoom(member_id: number) POST(‘/api/users/:id/chatRooms/) 
-
-  : create new chatroom with specific chat member.
-
-- deleteChatRoom(id:number) DELETE(‘/api/users/:user_id/chatRooms/:id)
-
-  : delete specific chatroom.
-
-- editChatRoom(chat: list of string): PUT (‘/api/users/:user_id/chatRooms/:id) 
-
-  : edit specific chatroom with the given chat information
 ## 2. Backend API
 Following chart shows the RESTful APIs specifications. We used the models we discussed in the MVC architecture section.
 
-| **Model**      | **API**                               | **GET**                     | **POST**                | **PUT**                   | **DELETE**                  |
-| -------------- | ------------------------------------- | --------------------------- | ----------------------- | ------------------------- | --------------------------- |
-| **User**       | */signup*                             |                             | create new user         |                           |                             |
-|                | */login*                              |                             | login & get  auth token |                           |                             |
-|                | */users*                              | get user list               |                         |                           |                             |
-|                | */users/:id*                          | get specific user           |                         | edit user info            |                             |
-|                | */users/:id/region*                   | get region info             | set region              |                           |                             |
-|                | */users/:id/fridge*                   | get specific  user’s fridge |                         |                           |                             |
-|                | */users/:user_id/ingredient/:id*      |                             | add ingredient          | edit ingredient           | delete ingredient           |
-|                | */users/:id/notification*             | get user  notifications     |                         |                           |                             |
-| **Chatroom**   | */users/:id/chatrooms*                | get chatroom list           | create new  chatroom    |                           |                             |
-|                | */users/:user_id/chatrooms/:id*       | get specific  chatroom      |                         | edit chatroom info        | delete specific  chatroom   |
-| **Recipe**     | */recipes*                            | get recipe list             | create new recipe       |                           |                             |
-|                | */recipes/:id*                        | get specific  recipe        |                         | edit recipe info          | delete specific  recipe     |
-|                | */recipes/:id/like*                   |                             |                         | toggle recipe like  count |                             |
-| **Ingredient** | */recipes/:id/ingredients*            | get ingredient  list        | add new ingredient      |                           |                             |
-|                | */recipes/:recipe_id/ingredients/:id* | get specific  ingredient    |                         | edit ingredient  info     | delete specific  ingredient |
-| **Comment**    | */recipes/:id/comments*               | get comment list            | create new comment      |                           |                             |
-|                | */recipes/:recipe_id/comments/:id*    | get specific  comment       |                         | edit comment info         | delete specific  comment    |
-| **Article**    | */articles*                           | get article list            | create new article      |                           |                             |
-|                | */articles/:id*                       | get specific  article       |                         | edit article info         | delete specific  article    |
-|                | */articles/:id/like*                  |                             |                         | toggle recipe like  count |                             |
+| **Model**      | **API**                                   | **GET**                     | **POST**                | **PUT**                   | **DELETE**                  |
+| -------------- | ----------------------------------------- | --------------------------- | ----------------------- | ------------------------- | --------------------------- |
+| **User**       | */signup*                                 |                             | create new user         |                           |                             |
+|                | */login*                                  |                             | login & get  auth token |                           |                             |
+|                | */users/:id*                              | get specific user           |                         | edit user info            |                             |
+|                | */users/:id/region*                       |                             | set region              |                           |                             |
+|                | */users/:id/fridge*                       | get specific  user’s fridge | add ingredient          |                           |                             |
+|                | */users/:user_id/ingredient/:id*          |                             |                         | edit ingredient           | delete ingredient           |
+|                | */users/:id/notification*                 | get user  notifications     |                         |                           |                             |
+| **Chatroom**   | */users/:id/chatrooms*                    | get chatroom list           | create new  chatroom    |                           |                             |
+|                | */users/:user_id/chatrooms/:id*           | get specific  chatroom      |                         | edit chatroom info        
+| **Recipe**     | */recipes*                                | get recipe list             | create new recipe       |                           |                             |
+|                | */recipes/:id*                            | get specific  recipe        |                         | edit recipe info          | delete specific  recipe     |
+|                | */recipes/:id/like*                       |                             |                         | toggle recipe like     |                             |
+| **Ingredient** | */recipes/:id/ingredients*                | get ingredient  list        |                         |                           |                             |
+| **Comment**    | */recipes/:id/comments*                   | get comment list            | create new comment      |                           |                             |
+|                | */recipes/:recipe_id/comments/:id*        |                             |                         | edit comment info         | delete specific  comment    |
+|                | */recipes/:recipe_id/comments/:id/like*   |                             |                         | toggle comment like         |                             |
+|                | */recipes/:recipe_id/comments/:id/dislike*|                             |                         | toggle comment dislike         |                             |
+| **Article**    | */articles*                               | get article list            | create new article      |                           |                             |
+|                | */articles/:id*                           | get specific  article       |                         | edit article info         | delete specific  article    |
+|                | */articles/:id/like*                      |                             |                         | toggle article like  count |                             |
 ## Implementation Plan
 We will develop ‘Sign up’, ‘Login’, ‘My Fridge’, ‘Create Recipe’, ‘Create Article’, ‘Recipe List’, ‘Recipe Detail’ and ’Article List’ page until sprint 3 so that we can construct the user related backend initially. Then we will develop other pages in order considering their dependencies.
 
@@ -865,4 +679,5 @@ Every APIs would be tested using the following frameworks. We will develop the t
 
 We plan to test our user stories with Travis CI.
 ## Document Revision History
-Rev. 1.0 2020/10/17 - initial version
+Rev. 1.0 2020/10/31 - initial version
+Rev. 1.1 2020/11/2 - edited action/reducer & backend API & frontend algorithm & template images
