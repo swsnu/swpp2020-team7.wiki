@@ -598,7 +598,7 @@ get filtered recipe list which contains the contents the user typed in.
 **action**
 - getIngredients(recipe_content: string)
    - `GET(‘/api/extract/ingredient’)`
-   - recommend ingredients for the recipe using machine learning api(word2Vec)
+   - recommend ingredients for the recipe using KoNLPy, POS
 - getFoodCategory(food_name:string, food_image: images)
    - `GET(‘/api/extract/foodcategory’)`
    - recommend food category for the recipe using machine learning api(food-types-detection, food-group-detection: www.logmeal.es)
