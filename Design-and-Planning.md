@@ -419,13 +419,13 @@ The diagram above shows the relation between the views(frontend) and the models(
 ### 1.5. Redux Action Creators
 **1. User Action**    
 
-**state**    
+**[state]**    
 - logged_user : user object(`{id:int, username:string, name:string, password:string, date_of_birth:string, email:string, profile_image:image, gu-name:string, dong-name:string, range:int, naengpa_score:int}`)
 - selected_user: user object(the designated user’s profile) 
 - today_star: list of user object
 - notification: list of notification object of logged user    
 
-**action**
+**[action]**
 - signup(username: string, name: string, password: string, date-of-birth: string, email: string)
    - `POST(‘/api/signup/’)` 
    - create new user with username, name, password, email, date of birth
@@ -453,11 +453,11 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **2. Chatroom Action**   
 
-**state**
+**[state]**
 - chatroom_list: list of chatroom object (`{id:int, chat_member:int, chat:[{content:string, author:id}, {...}, ...], recipe_id:int}`)
 - chat_detail: chatroom object 
 
-**action**
+**[action]**
 - getChatRoomList() 
    - `GET (‘/api/users/:id/chatrooms/’)`  
    - get all the chatroom list from the backend data.
@@ -473,12 +473,12 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **3. Fridge Action**     
 
-**state** 
+**[state]** 
 - ingredient_list: list of ingredient object(`{id:int, ingredient:string, category:string}`) 
 - user_ingredients: list of ingredients in user’s fridge
 - searched_ingredients: list of ingredients(the result of search ingredient action)
 
-**action**
+**[action]**
 - getFridge(id:number) 
    - `GET(‘/api/users/:id/fridge/’)` 
    - get Fridge Information of logged user  
@@ -496,14 +496,14 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **4. Recipe Action**   
 
-**state**
+**[state]**
 - today_recipe: list of recipe object (`{id:int, food_name:string, food category:string, food_images:[image, image,...], cook_time:string, recipe_content:string, ingredients:[{ingredient:string, quantity:string}, {...}, ...], hashtags: [hashtag:string, ...]}`)
 - recipe_list: list of recipe object
 - my_recipes: list of recipe object
 - selected_recipe: recipe object
 - searched_recipes: list of recipe object 
 
-**action**
+**[action]**
 - getRecipeList() 
    - `GET (‘/api/recipes/’)`
    - get all the recipe list from the backend data.
@@ -527,21 +527,21 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **5. Ingredient Action**   
 
-**state** 
+**[state]** 
 - todays_ingredient: list of ingredient object(`{id:int, name:string, category:string, quantity:string}`)
 - ingredient_list: list of ingredient object
 
-**action**
+**[action]**
 - getIngredientList() 
    - `GET (‘/api/Ingredients/’)`  
    - get all the ingredients from the backend data.
 
 **6. Comment Action**   
 
-**state** 
+**[state]** 
 - comments: list of comment object(`{id: int, content:string, like_count:int, dislike_count:int, recomments:[{recomment_id: int, content: string, …}, {…}]}`)    
 
-**action**
+**[action]**
 - getCommentList(recipe: string) 
    - `GET (‘/api/recipes/:id/comments/’)`  
    - get all the comment list from the backend data 
@@ -563,10 +563,10 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **7. Article Action**    
 
-**state** 
+**[state]** 
 - article_list: list of article object(`{id:int, title:string, item:string, images:[image, …], content:string, price:string, sale-filter:string, purpose-filter:string, region:string, done:boolean}`) 
 
-**action**
+**[action]**
 - getArticleList() 
    - `GET (‘/api/articles/’)`  
 get all the article list from the backend data.(show only when ‘is_done’ attribute is false).
@@ -590,13 +590,13 @@ get filtered recipe list which contains the contents the user typed in.
 
 **8. Machine Learning Action**   
 
-**state**
+**[state]**
 - ingredients: list of ingredient object(`{id:int, name:string, category:string}`)    
 - food_category: string    
 - hashtags: list of hashtag object
 - region : `{id:int, gu-name:string, dong-name:string, range:int}`      
 
-**action**
+**[action]**
 - getIngredients(recipe_content: string)
    - `GET(‘/api/extract/ingredient’)`
    - recommend ingredients for the recipe using KoNLPy, POS
