@@ -209,21 +209,21 @@ The diagram above shows the relation between the views(frontend) and the models(
 **1. Signup**    
 
 + onClickLogo() – redirect to Fridge page.
-+ onClickSignUp(username: string, name: string, password: string, date-of-birth: string, email: string) – call POST ‘signup’ api. Make a new user. If id is already exists, alert “this id already exists”. If sign up is successful, redirect to “Regional Setting” page. 
++ onClickSignUp(username: string, name: string, password: string, date-of-birth: string, email: string) – call `POST ‘signup’` api. Make a new user. If id is already exists, alert “this id already exists”. If sign up is successful, redirect to “Regional Setting” page. 
 
 
 **2. RegionalSetting**
 
 + onClickLogo() – redirect to “My Fridge” page.
 + onClickRegionSearch(dong-name:string) - search region.
-+ onClickRangeSet(range:number) – call GET 'extract/region' api. set regional range.
-+ onClickRegionConfirm(gu-name:string, dong-name:string, range:number) – call POST 'users/:id/region' api. save regional information of user. Redirect to “My Fridge” page.
++ onClickRangeSet(range:number) – call `GET 'extract/region'` api. set regional range.
++ onClickRegionConfirm(gu-name:string, dong-name:string, range:number) – call `POST 'users/:id/region'` api. save regional information of user. Redirect to “My Fridge” page.
 
 
 **3. Login**
 
 + onClickLogo() – redirect to “My Fridge” page.
-+ onClickLogin(username:string, password:string) – call POST 'login' api. Login to 냉파. If id or password is wrong, alert “id or password is wrong”. If login is successful, redirect to “My Fridge” page.
++ onClickLogin(username:string, password:string) – call `POST 'login'` api. Login to 냉파. If id or password is wrong, alert `“id or password is wrong”`. If login is successful, redirect to “My Fridge” page.
 
 
 **4. Mypage**
@@ -241,37 +241,37 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **6. EditUserInfo**
 
-+ onClickConfirmEditUser(name:string, date_of_birth:string, email:string, gu-name:string, dong-name:string, range:number, password:string, profile-image:image) – call PUT ‘users/:id’ api. Reflect the modified user information to the database. Then redirect to “My Information” page.
++ onClickConfirmEditUser(name:string, date_of_birth:string, email:string, gu-name:string, dong-name:string, range:number, password:string, profile-image:image) – call `PUT ‘users/:id’` api. Reflect the modified user information to the database. Then redirect to “My Information” page.
 
 **7. ChangePassword**
 
-+ onClickConfirmPassword(password:string) – call PUT ‘users/:id’ api. Reflect the modified user’s password to the database. Then redirect to “My Information” page. 
++ onClickConfirmPassword(password:string) – call `PUT ‘users/:id’` api. Reflect the modified user’s password to the database. Then redirect to “My Information” page. 
 
 **8. UserRecipe**
 
-+ onClickRecipeDetail(id:number) - call GET 'recipes/:id' api. redirect to “Recipe Detail” page. 
++ onClickRecipeDetail(id:number) - call `GET 'recipes/:id'` api. redirect to “Recipe Detail” page. 
 
 
 **9. UserNotification**
 
-+ onClickNotification(id:number) – call GET 'recipes/:id' api or GET 'articles/:id' api. redirect to the page related to the designated notification. If the related page is deleted, pop up an alert that says “The page is deleted”.
++ onClickNotification(id:number) – call `GET 'recipes/:id'` api or `GET 'articles/:id'` api. redirect to the page related to the designated notification. If the related page is deleted, pop up an alert that says `“The page is deleted”`.
 
 **10. ChatRoomList**
 
-+ onClickChatRoom(id:number) – call GET 'users/:user_id/chatrooms/:id) api. redirect to “Chat Detail” page, which is the page that shows chatting records with the designated user.
++ onClickChatRoom(id:number) – call `GET 'users/:user_id/chatrooms/:id)` api. redirect to “Chat Detail” page, which is the page that shows chatting records with the designated user.
 
 
 **11. ChatDetail**
 
-+ onClickSendChat(id:number, chat:string) – call PUT ‘users/:id/chatrooms/:id’ api. Send a new message to the designated user and store it to the database to manage the chatting records. 
-+ onClickProfileDetail(id:number) – call GET ‘users/:id” api. Show the designated user’s profile.
++ onClickSendChat(id:number, chat:string) – call `PUT ‘users/:id/chatrooms/:id’` api. Send a new message to the designated user and store it to the database to manage the chatting records. 
++ onClickProfileDetail(id:number) – call `GET ‘users/:id'` api. Show the designated user’s profile.
 + onClickBackToChatRoomList() – redirect to “Chatroom List” page.
 
  
 
 **12. Fridge**
 
-+ onClickDeleteIngredientFromFridge(id:number) - call DELETE ‘users/:user_id/fridge/:id’. Delete the selected ingredient from the user’s fridge and reflect it to the database.
++ onClickDeleteIngredientFromFridge(id:number) - call `DELETE ‘users/:user_id/fridge/:id’` api. Delete the selected ingredient from the user’s fridge and reflect it to the database.
 + onClickPrevFridge() – If the page cannot show all the ingredients in the user’s fridge in one page, this handler is used to show some elements of the ingredient array of the user’s fridge.
 + onClickNextFridge() – If the page cannot show all the ingredients in the user’s fridge in one page, this handler is used to show some elements of the ingredient array of the user’s fridge.
 
@@ -279,7 +279,7 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **13. RecipeList** 
 
-+ onClickRecipeDetail(recipe_id: number) – call GET 'recipes/:id' api. open “Recipe Detail” page with the given recipe_id. 
++ onClickRecipeDetail(recipe_id: number) – call `GET 'recipes/:id'` api. open “Recipe Detail” page with the given recipe_id. 
 + onClickMostRecentFilter() – sort recipes by registered time.
 + onClickMostPopularFilter() – sort recipes by clicked times.
 + onClickMostRecommendFilter() – sort recipes by number of likes
@@ -295,12 +295,12 @@ The diagram above shows the relation between the views(frontend) and the models(
 + onClickPrevImage() – show more photos on left side.
 + onClickNextImage() – show more photos on right side.
 + onClickImageDetail() – show the detailed image.
-+ onClickRecipeLike(id: number) – call PUT 'recipes/:id' api. increments like with given recipe_id.
++ onClickRecipeLike(id: number) – call `PUT 'recipes/:id'` api. increments like with given recipe_id.
 + onMouseOverButtons() – show the choices for the author to edit or delete the corresponding recipe.
 + onClickEditRecipe(id: number) – redirect to “Edit Recipe” page with the given recipe_id.
-+ onClickDeleteRecipe(id: number) – call DELETE 'recipes/:id' api. delete recipe with the given recipe_id.
-+ onClickRecipeDetail(id: number) – call GET 'recipes/:id' api. redirect to “Article Detail” page with given article_id.
-+ onClickCreateComment (id: number, content: string) – call POST 'recipes/:id/comments' api. post comment with content.
++ onClickDeleteRecipe(id: number) – call `DELETE 'recipes/:id'` api. delete recipe with the given recipe_id.
++ onClickRecipeDetail(id: number) – call `GET 'recipes/:id'` api. redirect to “Article Detail” page with given article_id.
++ onClickCreateComment (id: number, content: string) – call `POST 'recipes/:id/comments'` api. post comment with content.
 
  
 
@@ -309,7 +309,7 @@ The diagram above shows the relation between the views(frontend) and the models(
 + onClickAddImage() – add Recipe Image 
 + onClickDeleteImage() – delete Recipe Image
 + onClickBackToRecipeList() – redirect to the Recipe List page. If the user hits the button, an alert pops up that warns that the content could be lost. If the user accepts the confirmation, then the user is redirected to the recipe list page and if the user dismisses the confirmation, then the user stays on the create recipe page. 
-+ onClickExtractIngredient (food_name:string, recipe_content:string, cook_time:string, food_image: images) – call GET 'extract/ingredients' api, GET 'extract/foodcategory' api and GET 'extract/hashtag' api for machine learning based recommended food ingredients, food category and hashtags. redirect to the Extract Ingredient page. 
++ onClickExtractIngredient (food_name:string, recipe_content:string, cook_time:string, food_image: images) – call `GET 'extract/ingredients'` api, `GET 'extract/foodcategory'` api and `GET 'extract/hashtag'` api for machine learning based recommended food ingredients, food category and hashtags. redirect to the Extract Ingredient page. 
 
 
 **16. ExtractIngredient**
@@ -320,7 +320,7 @@ The diagram above shows the relation between the views(frontend) and the models(
 + onClickEditFoodCategory() - if the user clicks on the Food Category button, the modal pops up and the user can update the contents. 
 + onClickEditIngredient() - if the user clicks on the Ingredient button, the modal pops up and the user can update the contents. 
 + onClickEditHashtag() - if the user clicks on the Hashtag button, the modal pops up and the user can update the contents. 
-+ onClickCreateRecipe(food_name:string, food_category:string, food_images: list of images, cook_time: string, recipe_content:string, ingredients: list of string, hashtags: list of string) – call POST 'recipes' api. redirect to the Recipe Detail page. 
++ onClickCreateRecipe(food_name:string, food_category:string, food_images: list of images, cook_time: string, recipe_content:string, ingredients: list of string, hashtags: list of string) – call `POST 'recipes'` api. redirect to the Recipe Detail page. 
 + onClickBackToCreateRecipe() – redirect to the Create Recipe page. If the user hits the button, an alert pops up that asks if the user wants to be redirected to the create recipe page. If the user accepts the confirmation, then the user is redirected to the create recipe page, and if the user dismisses the confirmation, then the user stays on the extract ingredient page.
 
 
@@ -341,16 +341,16 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 + onClickPrevImage() – change the current image to the previous one if it exists.
 + onClickNextImage() – change the current image to the next one if it exists
-+ onClickChat(user_id:number) – call POST 'users/:id/chatrooms' api, if proper chatroom doesn’t exist. call GET 'users/:id/chatrooms' api and search the chatroom and redirect to the chatroom page.
++ onClickChat(user_id:number) – call `POST 'users/:id/chatrooms'` api, if proper chatroom doesn’t exist. call `GET 'users/:id/chatrooms'` api and search the chatroom and redirect to the chatroom page.
 + onClickArticleLike(id:number) – the current article to the user’s liked list and reflect it to database.
-+ onClickDone(done: boolean) – call PUT 'articles/:id' api and redirect to “Article List” page.
++ onClickDone(done: boolean) – call `PUT 'articles/:id'` api and redirect to “Article List” page.
 + onClickEditArticle() – redirect to “Edit Article” page of the current article.
-+ onClickDeleteArticle(id:number) – call DELETE ‘articles/:id’ api and redirect to “Article List” page.
-+ onClickProfileDetail(id:number) – call GET ‘/users/:id” api. Show the designated user’s profile.
++ onClickDeleteArticle(id:number) – call `DELETE ‘articles/:id’` api and redirect to “Article List” page.
++ onClickProfileDetail(id:number) – call `GET ‘/users/:id'` api. Show the designated user’s profile.
 
 **19. Create/Edit Article**
 
-+ onClickCreateArticle(title:string, item:string, price:string, images:list of images, content:string, sale:string, purpose:string) – call POST ‘articles’ api(or PUT ‘articles/:id’ if Edit Article) and redirect to “Article Detail” page of the newly created article.
++ onClickCreateArticle(title:string, item:string, price:string, images:list of images, content:string, sale:string, purpose:string) – call `POST ‘articles’` api(or `PUT ‘articles/:id’` if Edit Article) and redirect to “Article Detail” page of the newly created article.
 + onClickAddImage() – the modal for uploading new image pops up.
 + onClickDeleteImage() – selected image removed from the state.
 + onClickForBuy() – set state ‘isForBuy’ true, ‘isForSell’ false.
@@ -361,7 +361,7 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **20. AddIngredient**
 
-+ onClickAddIngredientToFridge(ingredient:string, category:string) – call POST ‘users/:user_id/fridge’ api. Add ingredients to the user’s fridge and reflect it to the database.
++ onClickAddIngredientToFridge(ingredient:string, category:string) – call `POST ‘users/:user_id/fridge’` api. Add ingredients to the user’s fridge and reflect it to the database.
 + onClickDeleteIngredient() – delete search keyword of ingredient.
 + onClickSearchIngredient(ingredient:string) – search for specific ingredient the user typed in.
 
@@ -369,12 +369,12 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **1. Comment**
 
-+ onClickCreateRecomment(recipe_id: number, id: number, content: string) – call POST 'recipes/:recipe_id/comments/:id/create' api. create comment with given recipe id.
++ onClickCreateRecomment(recipe_id: number, id: number, content: string) – call `POST 'recipes/:recipe_id/comments/:id/create'` api. create comment with given recipe id.
 + onClickEditComment() – show textarea so that the user can edit comment.
-+ onConfirmEditComment(recipe_id: number, comment_id: number, comment:string) - call PUT 'recipes/:recipe_id/comments/:id' api. edit comment with given content.
-+ onClickDeleteComment(recipe_id: number, id: number) – call DELET 'recipes/:recipe_id/comments/:id' api. the user can delete comment.
-+ onClickCommentLike(recipe_id: number, id: number) – call PUT 'recipes/:recipe_id/comments/:id' api. toggle “Like” with given the comment_id.
-+ onClickCommentDisLike(recipe_id: number, id: number) – call PUT 'recipes/:recipe_id/comments/:id' toggle “Dislike” with given the comment_id. 
++ onConfirmEditComment(recipe_id: number, comment_id: number, comment:string) - call `PUT 'recipes/:recipe_id/comments/:id'` api. edit comment with given content.
++ onClickDeleteComment(recipe_id: number, id: number) – call `DELETE 'recipes/:recipe_id/comments/:id'` api. the user can delete comment.
++ onClickCommentLike(recipe_id: number, id: number) – call `PUT 'recipes/:recipe_id/comments/:id'` api. toggle “Like” with given the comment_id.
++ onClickCommentDisLike(recipe_id: number, id: number) – call `PUT 'recipes/:recipe_id/comments/:id'` toggle “Dislike” with given the comment_id. 
 
 
 **2. Hashtag**
@@ -387,7 +387,7 @@ The diagram above shows the relation between the views(frontend) and the models(
 + onClickLogo() – navigate to “My Fridge” page.
 + onClickNotificationTab() – navigate to “Notification” page.
 + onClickMyPageTab() – navigate to “My Page” page.
-+ onClickLogoutTab() – call POST 'logout' api. logout.
++ onClickLogoutTab() – call `POST 'logout'` api. logout.
 
 
 **4. Header**
@@ -399,20 +399,20 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **5. TodayIngredient**
 
-+ onClickDeleteTodayIngredient(id:number) - call PUT 'users/:user_id/fridge/:id' api. delete the selected ingredient from the user’s Today’s Ingredient. 
-+ onClickAddTodayIngredient(id:number) – call PUT 'users/:user_id/fridge/:id' api. add the selected ingredient to the user’s Today’s Ingredient.
++ onClickDeleteTodayIngredient(id:number) - call `PUT 'users/:user_id/fridge/:id'` api. delete the selected ingredient from the user’s Today’s Ingredient. 
++ onClickAddTodayIngredient(id:number) – call `PUT 'users/:user_id/fridge/:id'` api. add the selected ingredient to the user’s Today’s Ingredient.
 
 **6. TodayRecipe**
 
-+ onClickRecipeDetail(id:number) – call GET 'recipes/:id' api. redirect to “Recipe Detail” page of the selected recipe. 
++ onClickRecipeDetail(id:number) – call `GET 'recipes/:id'` api. redirect to “Recipe Detail” page of the selected recipe. 
 
 **7. TodayStar**
 
-+ onClickProfileDetail(id:number) – call GET ‘/users/:id' api. Show the designated user’s profile.
++ onClickProfileDetail(id:number) – call `GET ‘/users/:id'` api. Show the designated user’s profile.
 
 **8. Article**
 
-+ onClickArticleDetail(id:number) – call GET 'articles/:id' api. redirect to “Article Detail” page of the selected article.
++ onClickArticleDetail(id:number) – call `GET 'articles/:id'` api. redirect to “Article Detail” page of the selected article.
 ### 1.4. Redux Reducers
 ![Redux_Reducers](https://user-images.githubusercontent.com/59638528/97799205-f1e20080-1c6f-11eb-84ea-8e96e1110ef3.png)
 
@@ -617,6 +617,7 @@ Following chart shows the RESTful APIs specifications. We used the models we dis
 | -------------- | ----------------------------------------- | --------------------------- | ----------------------- | ------------------------- | --------------------------- |
 | **User**       | */signup*                                 |                             | create new user         |                           |                             |
 |                | */login*                                  |                             | login & get  auth token |                           |                             |
+|                | */logout*                                 |                             | logout                  |                           |                             |
 |                | */users/:id*                              | get specific user           |                         | edit user info            |                             |
 |                | */users/:id/region*                       |                             | set region              |                           |                             |
 |                | */users/:id/fridge*                       | get specific  user’s fridge | add ingredient          |                           |                             |
@@ -650,10 +651,11 @@ The division of work is determined based on the difficulties of tasks and the es
 
 | **Page**                      | **Feature**                              | **Difficulties** **(1-5)** | **Time**  **(days)** | **Sprints** | **Person** | **Challenge**                              |
 | ----------------------------- | ---------------------------------------- | -------------------------- | -------------------- | ----------- | ---------- | ------------------------------------------ |
-| **Sign up**                   | Sign up  and go to regional setting page | 1                          | 1                    | 3           |            |                                            |
-| **Login**                     | Login and go to Main page                | 1                          | 1                    | 3           |            |                                            |
-| **My Fridge**                 | Manage  my fridge                        | 4                          | 4                    | 3           |            | Constructing  Food data DB                 |
-| **Create  Recipe**            | Create & Edit Recipe                     | 4                          | 4                    | 3           |            |                                            |
+| **Sign up**                   | Sign up  and go to regional setting page | 1                          | 1                    | 3           | Sunyoung           |                                            |
+| **Login**                     | Login and go to Main page                | 1                          | 1                    | 3           | Sunyoung           |                                            |
+| **Logout**                    | Logout and go to Login page              | 1                          | 1                    | 3           | Sunyoung           |                                            |
+| **My Fridge**                 | Manage  my fridge                        | 4                          | 4                    | 3           | Jane, Eunsung           | Constructing  Food data DB                 |
+| **Create  Recipe**            | Create & Edit Recipe                     | 4                          | 4                    | 3           | Eunjoo           |                                            |
 | **Extract  Ingredient**       | Implement  ML function                   | 5                          | 5                    | 3           |            | Implementing  Text Extraction ML Functions |
 | **Create  Article**           | Create article                           | 2                          | 2                    | 3           |            |                                            |
 | **Recipe List**               | Show  recipes                            | 2                          | 2                    | 4           |            |                                            |
