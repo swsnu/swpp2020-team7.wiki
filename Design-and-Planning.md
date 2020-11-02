@@ -100,7 +100,7 @@ Each of the boxes stands for relation schema. Inside the relation schema, schema
         
 **12. Recipe List page(‘/recipes’)**
 
-<img src="https://github.com/swsnu/swpp2020-team7/blob/master/templates/ChatDetail.png" width="50%">
+<img src="https://github.com/swsnu/swpp2020-team7/blob/master/templates/RecipeList.png" width="50%">
 
 + Show the recipes.
 + This page can be accessed by clicking on "Find Recipes" button in the header.
