@@ -674,17 +674,17 @@ The division of work is determined based on the difficulties of tasks and the es
 
 Every components, classes, and functions would be tested using the following frameworks. Our aim is to maintain the coverage over 90%.
 
-\- React: Jest & Enzyme
++ React: Jest & Enzyme
 
-\- Django: Python unit test
++ Django: Python unit test
 
 **2. Functional Testing**
 
 Every APIs would be tested using the following frameworks. We will develop the test codes according to our API development schedule.
 
-\- React: Jest & Enzyme
++ React: Jest & Enzyme
 
-\- Django: Python unit test
++ Django: Python unit test
 
 **3. Acceptance & Integration Testing**
 
