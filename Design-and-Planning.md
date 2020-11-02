@@ -419,7 +419,7 @@ The diagram above shows the relation between the views(frontend) and the models(
 **1. User Action**    
 
 **state**    
-- logged_user : user object(`{id:int, username:string, name:string, password:string, date_of_birth:string, email:string, profile_image:image, gu-name:string, dong-name:string, range:int}`)
+- logged_user : user object(`{id:int, username:string, name:string, password:string, date_of_birth:string, email:string, profile_image:image, gu-name:string, dong-name:string, range:int, naengpa_score:int}`)
 - selected_user: user object(the designated user’s profile) 
 - today_star: list of user object
 - notification: list of notification object of logged user    
