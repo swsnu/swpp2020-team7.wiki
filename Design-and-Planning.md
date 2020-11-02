@@ -1,5 +1,5 @@
 # Project name: 냉파(Naeng Pa)
-#### Design and Planning - 2020/10/31, version 1.0
+#### Design and Planning - 2020/11/02, version 1.1
 
 ## System Architecture
 ![System_Architecture](https://user-images.githubusercontent.com/59638528/97799099-20aba700-1c6f-11eb-88d6-9884c9cceed1.png)
