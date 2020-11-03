@@ -653,7 +653,6 @@ The division of work is determined based on the difficulties of tasks and the es
 | ----------------------------- | ---------------------------------------- | -------------------------- | -------------------- | ----------- | ---------- | ------------------------------------------ |
 | **Sign up**                   | Sign up  and go to regional setting page | 1                          | 1                    | 3           | Sunyoung           |                                            |
 | **Login**                     | Login and go to Main page                | 1                          | 1                    | 3           | Sunyoung           |                                            |
-| **Logout**                    | Logout and go to Login page              | 1                          | 1                    | 3           | Sunyoung           |                                            |
 | **My Fridge**                 | Manage  my fridge                        | 4                          | 4                    | 3           | Jane, Eunsung           | Constructing  Food data DB                 |
 | **Create  Recipe**            | Create & Edit Recipe                     | 4                          | 4                    | 3           | Eunjoo           |                                            |
 | **Extract  Ingredient**       | Implement  ML function                   | 5                          | 5                    | 3           |            | Implementing  Text Extraction ML Functions |
