@@ -617,7 +617,7 @@ Following chart shows the RESTful APIs specifications. We used the models we dis
 | -------------- | ----------------------------------------- | --------------------------- | ----------------------- | ------------------------- | --------------------------- |
 | **User**       | */signup*                                 |                             | create new user         |                           |                             |
 |                | */login*                                  |                             | login & get  auth token |                           |                             |
-|                | */logout*                                 |                             | logout                  |                           |                             |
+|                | */logout*                                 |  logout                     |                         |                           |                             |
 |                | */users/:id*                              | get specific user           |                         | edit user info            |                             |
 |                | */users/:id/region*                       |                             | set region              |                           |                             |
 |                | */users/:id/fridge*                       | get specific  user’s fridge | add ingredient          |                           |                             |
