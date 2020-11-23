@@ -656,17 +656,17 @@ The division of work is determined based on the difficulties of tasks and the es
 | **My Fridge**                 | Manage  my fridge                        | 4                          | 4                    | 3           | Jane, Eunsung, Eunjoo           | Constructing  Food data DB                 |
 | **Create  Recipe**            | Create & Edit Recipe                     | 4                          | 4                    | 3           | Eunjoo           |                                            |
 | **Extract  Ingredient**       | Implement  ML function                   | 5                          | 5                    | 3           | Eunjoo           | Implementing  Text Extraction ML Functions |
-| **Create  Article**           | Create article                           | 2                          | 2                    | 3           |            |                                            |
+| **Create  Article**           | Create article                           | 2                          | 2                    | 3           |  Eunsung          |                                            |
 | **Recipe List**               | Show  recipes                            | 2                          | 2                    | 4           |  Eunjoo          |                                            |
-| **Recipe Detail**             | Show recipe detail                       | 3                          | 3                    | 4           |            |                                            |
-| **Article List**              | Show  articles                           | 2                          | 2                    | 4           |            |                                            |
-| **Extract  Ingredient cont.** | ML continue                              | 5                          | 5                    | 4           |            | Analyzing image data to categorize food    |
+| **Recipe Detail**             | Show recipe detail                       | 3                          | 3                    | 4           |  Jane          |                                            |
+| **Article List**              | Show  articles                           | 2                          | 2                    | 4           |  Eunsung         |                                            |
+| **Extract  Ingredient cont.** | ML continue                              | 5                          | 5                    | 4           |  Sunyoung, Eunsung         | Analyzing image data to categorize food    |
 | **Edit  Article**             | Edit  article                            | 2                          | 2                    | 4           |            |                                            |
 | **Article  Detail**           | Show article detail                      | 2                          | 2                    | 4           |            |                                            |
 | **Regional  setting**         | Set  region of user                      | 3                          | 3                    | 4           |  Eunjoo          | Using  map API                             |
 | **Comment**                   | Comment                                  | 3                          | 3                    | 5           |            |                                            |
-| **My page**                   | Show  users info                         | 1                          | 1                    | 5           |            |                                            |
-| **My Page**                   | chatting                                 | 3                          | 3                    | 5           |            |                                            |
+| **My page**                   | Show  users info                         | 1                          | 1                    | 5           |  Sunyoung          |                                            |
+| **My Page**                   | chatting                                 | 3                          | 3                    | 5           |  Eunjoo         |                                            |
 | **My Page**                   | Show  users recipe                       | 1                          | 1                    | 5           |            |                                            |
 | **My Page**                   | notification                             | 3                          | 3                    | 5           |            |                                            |
 
