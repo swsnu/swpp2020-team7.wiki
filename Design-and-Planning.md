@@ -1,10 +1,10 @@
 # Project name: 냉파(Naeng Pa)
-#### Design and Planning - 2020/11/02, version 1.1
+#### Design and Planning - 2020/11/28, version 1.2
 
 ## System Architecture
-![System_Architecture](https://user-images.githubusercontent.com/59638528/97799099-20aba700-1c6f-11eb-88d6-9884c9cceed1.png)
+![System Architecture](https://user-images.githubusercontent.com/59638528/100517426-c51cfc80-31cd-11eb-81b1-872720bd65b5.png)
 ## Model
-![Model](https://user-images.githubusercontent.com/59638528/97799110-39b45800-1c6f-11eb-86ec-031ec5a5e958.png)
+![ER_Diagram_2](https://user-images.githubusercontent.com/59638528/100517421-c0584880-31cd-11eb-943b-34b86c836307.png)
 Following image describes a relation schema diagram for Django models of this service. It also shows the methods of each model.
 Each of the boxes stands for relation schema. Inside the relation schema, schema attributes are listed with the methods for Django models following. Each arrow designates foreign key constraints. Many-to-many relationship schema are collected on the left side of the image, each of which is connecting two objects in its attributes.
 ## View
@@ -191,7 +191,7 @@ Each of the boxes stands for relation schema. Inside the relation schema, schema
 + If the user clicks on “Edit Article" button, the user is redirected to “Article Detail” page of the selected article with the content modified.
       
 ## Controller
-![Controller](https://user-images.githubusercontent.com/59638528/97799090-0bcf1380-1c6f-11eb-8a85-223f6937a669.png)
+![Controller](https://user-images.githubusercontent.com/59638528/100517419-bdf5ee80-31cd-11eb-8106-70702e73a281.png)
 
 The diagram above shows the relation between the views(frontend) and the models(backend). Each of the left-to-right arrows represents http request with user inputs from view, and each of the right-to-arrow shows http response with data from model, with API that the controller uses to transfer data.
 
@@ -645,7 +645,7 @@ Following chart shows the RESTful APIs specifications. We used the models we dis
 ## Implementation Plan
 We will develop ‘Sign up’, ‘Login’, ‘My Fridge’, ‘Create Recipe’, ‘Create Article’, ‘Recipe List’, ‘Recipe Detail’ and ’Article List’ page until sprint 3 so that we can construct the user related backend initially. Then we will develop other pages in order considering their dependencies.
 
-![Implementation_Plan](https://user-images.githubusercontent.com/59638528/97799200-e68ed500-1c6f-11eb-8f5a-caa63c2e3331.png)
+![Implementation plan](https://user-images.githubusercontent.com/59638528/100517424-c2baa280-31cd-11eb-86f4-fdbf9a6125b9.png)
 
 The division of work is determined based on the difficulties of tasks and the estimates of the time for tasks. First, the difficulties of tasks are expressed as numbers between 1 and 5. Second, the estimates of the time for tasks are in minutes.
 
@@ -692,3 +692,4 @@ We plan to test our user stories with Travis CI.
 ## Document Revision History
 Rev. 1.0 2020/10/31 - initial version        
 Rev. 1.1 2020/11/2 - edited action/reducer & backend API & frontend algorithm & template images
+Rev. 1.2 2020/11/28 - edited diagram images
