@@ -198,10 +198,10 @@ The diagram above shows the relation between the views(frontend) and the models(
 ## Design Details
 ## 1. Frontend Design
 ### 1.1. Frontend Relation
-![Frontend_Relation](https://user-images.githubusercontent.com/59638528/97827986-1ccc6300-1d09-11eb-9965-0b4a230e8d05.png)
+![frontend_relation](https://user-images.githubusercontent.com/60461200/100517539-8176c280-31ce-11eb-991c-0ad76bd9b749.png)
 
 ### 1.2. Click Event
-![Click_Event](https://user-images.githubusercontent.com/59638528/97827771-90ba3b80-1d08-11eb-8e5b-060ec7b3f81a.png)
+![Click Event](https://user-images.githubusercontent.com/60461200/100517543-83d91c80-31ce-11eb-8340-17399695e01b.png)
 
 ### 1.3. Frontend Algorithm
 ## **[Components]**
