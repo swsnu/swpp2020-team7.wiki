@@ -258,12 +258,12 @@ The diagram above shows the relation between the views(frontend) and the models(
 
 **10. ChatRoomList**
 
-+ onClickChatRoom(id:number) – call `GET 'users/:user_id/chatrooms/:id)` api. redirect to “Chat Detail” page, which is the page that shows chatting records with the designated user.
++ onClickChatRoom(id:number) – call `GET 'users/:user_id/chatrooms)` api. redirect to “Chat Detail” page, which is the page that shows chatting records with the designated user.
 
 
 **11. ChatDetail**
 
-+ onClickSendChat(id:number, chat:string) – call `PUT ‘users/:id/chatrooms/:id’` api. Send a new message to the designated user and store it to the database to manage the chatting records. 
++ onClickSendChat(id:number, chat:string) – call `PUT ‘users/:user_id/chatrooms/:id’` api. Send a new message to the designated user and store it to the database to manage the chatting records. 
 + onClickProfileDetail(id:number) – call `GET ‘users/:id'` api. Show the designated user’s profile.
 + onClickBackToChatRoomList() – redirect to “Chatroom List” page.
 
@@ -623,7 +623,7 @@ Following chart shows the RESTful APIs specifications. We used the models we dis
 |                | */users/:id/fridge*                       | get specific  user’s fridge | add ingredient          |                           |                             |
 |                | */users/:user_id/ingredient/:id*          |                             |                         | edit ingredient           | delete ingredient           |
 |                | */users/:id/notification*                 | get user  notifications     |                         |                           |                             |
-| **Chatroom**   | */users/:id/chatrooms*                    | get chatroom list           | create new  chatroom    |                           |                             |
+| **Chatroom**   | */users/:user_id/chatrooms*                    | get chatroom list           | create new  chatroom    |                           |                             |
 |                | */users/:user_id/chatrooms/:id*           | get specific  chatroom      |                         | edit chatroom info        
 | **Recipe**     | */recipes*                                | get recipe list             | create new recipe       |                           |                             |
 |                | */recipes/:id*                            | get specific  recipe        |                         | edit recipe info          | delete specific  recipe     |
