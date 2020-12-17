@@ -661,13 +661,13 @@ The division of work is determined based on the difficulties of tasks and the es
 | **Recipe Detail**             | Show recipe detail                       | 3                          | 3                    | 4           |  Jane          |                                            |
 | **Article List**              | Show  articles                           | 2                          | 2                    | 4           |  Eunsung         |                                            |
 | **Extract  Ingredient cont.** | ML continue                              | 5                          | 5                    | 4           |  Sunyoung        | Analyzing image data to categorize food    |
-| **Article  Detail**           | Show article detail                      | 2                          | 2                    | 4           |            |                                            |
+| **Article  Detail**           | Show article detail                      | 2                          | 2                    | 4           |            Jane |                                            |
 | **Regional  setting**         | Set  region of user                      | 3                          | 3                    | 4           |  Eunjoo          | Using  map API                             |
-| **Comment**                   | Comment                                  | 3                          | 3                    | 5           |            |                                            |
+| **Comment**                   | Comment                                  | 3                          | 3                    | 5           |            Eunsung |                                            |
 | **My page**                   | Show & Edit users info                         | 1                          | 1                    | 5           |  Sunyoung          |                                            |
 | **My Page**                   | chatting                                 | 3                          | 3                    | 5           |  Eunjoo         |                                            |
-| **My Page**                   | Show  users recipe                       | 1                          | 1                    | 5           |            |                                            |
-| **My Page**                   | notification                             | 3                          | 3                    | 5           |            |                                            |
+| **My Page**                   | Show  users recipe                       | 1                          | 1                    | 5           |            Sunyoung|                                            |
+| **My Page**                   | notification                             | 3                          | 3                    | 5           |            Eunsung|                                            |
 
 ## Testing Plan
 **1. Unit Testing**
