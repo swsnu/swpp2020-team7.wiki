@@ -2,9 +2,9 @@
 #### Design and Planning - 2020/11/28, version 1.2
 
 ## System Architecture
-![System Architecture](https://user-images.githubusercontent.com/59638528/100517426-c51cfc80-31cd-11eb-81b1-872720bd65b5.png)
+![System Architecture](https://user-images.githubusercontent.com/52408635/105838093-fc175f00-6012-11eb-8791-20828a5e4a38.png)
 ## Model
-![ER_Diagram_2](https://user-images.githubusercontent.com/59638528/100517421-c0584880-31cd-11eb-943b-34b86c836307.png)
+![ER-Diagram](https://user-images.githubusercontent.com/52408635/105838110-ffaae600-6012-11eb-9577-8874d627902d.png)
 Following image describes a relation schema diagram for Django models of this service. It also shows the methods of each model.
 Each of the boxes stands for relation schema. Inside the relation schema, schema attributes are listed with the methods for Django models following. Each arrow designates foreign key constraints. Many-to-many relationship schema are collected on the left side of the image, each of which is connecting two objects in its attributes.
 ## View
@@ -191,14 +191,14 @@ Each of the boxes stands for relation schema. Inside the relation schema, schema
 + If the user clicks on “Edit Article" button, the user is redirected to “Article Detail” page of the selected article with the content modified.
       
 ## Controller
-![Controller](https://user-images.githubusercontent.com/59638528/100517419-bdf5ee80-31cd-11eb-8106-70702e73a281.png)
+![Controller](https://user-images.githubusercontent.com/52408635/105839001-37665d80-6014-11eb-9606-6c147c4e2857.png)
 
 The diagram above shows the relation between the views(frontend) and the models(backend). Each of the left-to-right arrows represents http request with user inputs from view, and each of the right-to-arrow shows http response with data from model, with API that the controller uses to transfer data.
 
 ## Design Details
 ## 1. Frontend Design
 ### 1.1. Frontend Relation
-![frontend_relation](https://user-images.githubusercontent.com/60461200/100517539-8176c280-31ce-11eb-991c-0ad76bd9b749.png)
+![Frontend](https://user-images.githubusercontent.com/52408635/105839006-39c8b780-6014-11eb-80c3-54699cbe939a.png)
 
 ### 1.2. Click Event
 ![Click Event](https://user-images.githubusercontent.com/60461200/100517543-83d91c80-31ce-11eb-8340-17399695e01b.png)
@@ -616,30 +616,31 @@ Following chart shows the RESTful APIs specifications. We used the models we dis
 | **Model**      | **API**                                   | **GET**                     | **POST**                | **PUT**                   | **DELETE**                  |
 | -------------- | ----------------------------------------- | --------------------------- | ----------------------- | ------------------------- | --------------------------- |
 | **User**       | */signup*                                 |                             | create new user         |                           |                             |
-|                | */login*                                  |                             | login & get  auth token |                           |                             |
+|                | */login*                                  |                             | login & get  auth token | check duplicates                          |                             |
 |                | */logout*                                 |  logout                     |                         |                           |                             |
+|                | */users*                              | get user list           |                         |             |                             |
 |                | */users/:id*                              | get specific user           |                         | edit user info            |                             |
-|                | */users/:id/region*                       |                             | set region              |                           |                             |
-|                | */users/:id/fridge*                       | get specific  user’s fridge | add ingredient          |                           |                             |
-|                | */users/:user_id/ingredient/:id*          |                             |                         | edit ingredient           | delete ingredient           |
-|                | */users/:id/notification*                 | get user  notifications     |                         |                           |                             |
-| **Chatroom**   | */users/:user_id/chatrooms*                    | get chatroom list           | create new  chatroom    |                           |                             |
-|                | */users/:user_id/chatrooms/:id*           | get specific  chatroom      |                         | edit chatroom info        
+|                | */users/:id/password*                       |                             |              | change password                          |                             |
+|                | */users/:id/fridge*                       | get specific  user’s fridge | add new ingredient          |                           |                             |
+|                | */users/:user_id/ingredient/:id*          |                             |                         | toggle ingredient           | delete ingredient           |
+|                | */users/:id/recipes*          |    get user's recipe list                         |                         |            |            |
+|                | */users/:id/articles*                 | get user's article list    |                         |                           |                             |
+|                | */notifications/:id*                 |      |                         |                           |    delete notification                         |
+|                | */regions*                 | get region info     |                         |                           |                             |
+| **Chatroom**   | */chatrooms*                    | get chatroom list           | create new  chatroom    |                           |                             |
+|                | */chatrooms/:id*           | get specific  chatroom      |                         |  send message        |delete specific chatroom
 | **Recipe**     | */recipes*                                | get recipe list             | create new recipe       |                           |                             |
-|                | */recipes/:id*                            | get specific  recipe        |                         | edit recipe info          | delete specific  recipe     |
+|                | */recipes/:id*                            | get specific  recipe        |                         |           | delete specific recipe     |
 |                | */recipes/:id/like*                       |                             |                         | toggle recipe like     |                             |
-| **Ingredient** | */recipes/:id/ingredients*                | get ingredient  list        |                         |                           |                             |
-| **Comment**    | */recipes/:id/comments*                   | get comment list            | create new comment      |                           |                             |
-|                | */recipes/:recipe_id/comments/:id*        |                             |                         | edit comment info         | delete specific  comment    |
-|                | */recipes/:recipe_id/comments/:id/like*   |                             |                         | toggle comment like         |                             |
-|                | */recipes/:recipe_id/comments/:id/dislike*|                             |                         | toggle comment dislike         |                             |
+|                | */recipes/today*                       |    get today recipe list                         |                         |     |                             |
+| **Ingredient** | */ingredients*                | get ingredient  list        |                         |                           |                             |
+| **Comment**    | */comments*                   |             | create new comment      |                           |                             |
+|     | */comments/:id*                   |             |     |        edit comment info                   |   delete specific comment                          |
+|     | */comments/:id/like*                   |             |           |      toggle comment like                     |                             |
 | **Article**    | */articles*                               | get article list            | create new article      |                           |                             |
 |                | */articles/:id*                           | get specific  article       |                         | edit article info         | delete specific  article    |
-|                | */articles/:id/like*                      |                             |                         | toggle article like  count |                             |
-| **ML**         | */extract/ingredients*                    | get ingredient list         |                         |                           |                             |
-|                | */extract/foodcategory*                   | get food category           |                         |                           |                             |
-|                | */extract/hashtag*                        | get hashtag list            |                         |                           |                             |
-|                | */extract/region*                         | get region                  |                         |                           |                             |
+| **Food Category**    | */foodcategory*                   | get food category list            |      |                           |                             |
+
 
 
 ## Implementation Plan
