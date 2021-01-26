@@ -25,24 +25,33 @@ Compared to existing services, Naengpa has distinct target customers, which are 
 ### **4. Design**
 
 **4.1. System Architecture**
+![4-1](https://user-images.githubusercontent.com/52408635/105838093-fc175f00-6012-11eb-8791-20828a5e4a38.png)
 
 **4.1.1. Model**
 
 Following image describes a relation schema diagram for Django models of this service. It also shows the methods of each model. Each of the boxes stands for relation schema. Inside the relation schema, schema attributes are listed with the methods for Django models following. Each arrow designates foreign key constraints. Many-to-many relationship schema are collected on the left side of the image, each of which is connecting two objects in its attributes.
 
+![4 1 1](https://user-images.githubusercontent.com/52408635/105838110-ffaae600-6012-11eb-9577-8874d627902d.png)
+
 **4.1.2. View**
 
 Brief view relationship is as follows:
 
+![4 1 2](https://user-images.githubusercontent.com/52408635/105838154-0df90200-6013-11eb-9d09-280fb728ed67.png)
+
 For detailed explanations about each page, please refer to Design and Planning Document.
 
 **4.1.3. Controller**
+
+![4 1 3](https://user-images.githubusercontent.com/52408635/105839001-37665d80-6014-11eb-9606-6c147c4e2857.png)
 
 The diagram above shows the relation between the views(frontend) and the models(backend). Each of the left-to-right arrows represents http request with user inputs from view, and each of the right-to-arrow shows http response with data from model, with API that the controller uses to transfer data.
 
 **4.2. Frontend & Backend Design**
 
 **4.2.1. Frontend**
+
+![4 2 1](https://user-images.githubusercontent.com/52408635/105839006-39c8b780-6014-11eb-80c3-54699cbe939a.png)
 
 **4.2.2. Backend**
 
@@ -123,16 +132,29 @@ AWS EC2 : Security group TCP 22, 80, 443 port open all, elastic ip issuance and 
 **5.3.2. EC2 setup**
 
 - python, virtualenv, pip
+![5 3 2-1](https://user-images.githubusercontent.com/52408635/105839009-3b927b00-6014-11eb-89fc-37e89ae29ab6.png)
 - npm, node, yarn
+![5 3 2-2](https://user-images.githubusercontent.com/52408635/105839016-3d5c3e80-6014-11eb-9830-51187452b4b3.png)
 - redis
+![5 3 2-3](https://user-images.githubusercontent.com/52408635/105839019-3f260200-6014-11eb-87d3-0f2e3d669ec5.png)
 - gdal for postgis, java for konlpy
+![5 3 2-5](https://user-images.githubusercontent.com/52408635/105839033-42b98900-6014-11eb-9db8-9967d10114da.png)
 - postgresql
+![5 3 2 6](https://user-images.githubusercontent.com/52408635/105839036-43eab600-6014-11eb-870e-fd0749d94675.png)
 - application
+![5 3 2 7](https://user-images.githubusercontent.com/52408635/105839049-46e5a680-6014-11eb-8558-1199449164b8.png)
 - frontend build
+![5 3 2 8](https://user-images.githubusercontent.com/52408635/105839073-4cdb8780-6014-11eb-85d5-363d0b4b96af.png)
 - ssl
+![4-ssl](https://user-images.githubusercontent.com/52408635/105842050-fb81c700-6018-11eb-8007-74072588136f.png)
 - nginx
+![4-nginx](https://user-images.githubusercontent.com/52408635/105842134-0e949700-6019-11eb-92ac-7e43e8e73681.png)
+![4-nginx2](https://user-images.githubusercontent.com/52408635/105842149-13f1e180-6019-11eb-8884-400b5f024163.png)
 - uwsgi
+![5-ni](https://user-images.githubusercontent.com/52408635/105842090-08061f80-6019-11eb-8922-4ea642b8856b.png)
+![5-ni2](https://user-images.githubusercontent.com/52408635/105842099-09cfe300-6019-11eb-98a5-1677982d8872.png)
 - deploy.sh
+![5-deploy](https://user-images.githubusercontent.com/52408635/105842157-18b69580-6019-11eb-8a78-225295e0e899.png)
 
 **5.3.3. travis CI automatic deployment setting**
 
@@ -142,9 +164,13 @@ AWS EC2 : Security group TCP 22, 80, 443 port open all, elastic ip issuance and 
 
 When trying GET/api/users/ 100 times from localhost using load test, it took 35 seconds as follow:
 
+![5 4-1](https://user-images.githubusercontent.com/52408635/105839084-4fd67800-6014-11eb-9306-cc0885f619df.png)
+
 The respond was at a very slow rate when under load, even though there are no more than 10 user data.
 
 When redis caching is applied, 100 load tests in the same environment are passed in 0.2 seconds, as follows:
+
+![5 4 2](https://user-images.githubusercontent.com/52408635/105839103-5533c280-6014-11eb-94ed-8519a84c3fa8.png)
 
 10k load tests in the same environment are passed in 20 seconds. So we introduced redis caching overall to improve load testing performance.
 
@@ -203,5 +229,8 @@ We acknowledged that our service requires data of good quality. Therefore, we pu
 **8.3. Test Coverage Report**
 
 **8.3.1. Frontend**
-
+<img width="507" alt="Screen Shot 2021-01-26 at 9 05 10 PM" src="https://user-images.githubusercontent.com/52408635/105843015-6aabeb00-601a-11eb-93aa-d5dad6ef35d4.png">
+<img width="505" alt="Screen Shot 2021-01-26 at 9 06 07 PM" src="https://user-images.githubusercontent.com/52408635/105843022-6c75ae80-601a-11eb-83f5-1e37ca5b4125.png">
 **8.3.2. Backend**
+<img width="289" alt="Screen Shot 2021-01-26 at 9 06 27 PM" src="https://user-images.githubusercontent.com/52408635/105843035-70a1cc00-601a-11eb-85e0-9a539d576ebc.png">
+<img width="285" alt="Screen Shot 2021-01-26 at 9 06 35 PM" src="https://user-images.githubusercontent.com/52408635/105843045-739cbc80-601a-11eb-9943-a080ee81070d.png">
