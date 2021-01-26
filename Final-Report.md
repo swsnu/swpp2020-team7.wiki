@@ -56,8 +56,34 @@ The diagram above shows the relation between the views(frontend) and the models(
 **4.2.2. Backend**
 
 Following chart shows the RESTful APIs specifications. We used the models we discussed in the MVC architecture section.
+| **Model**      | **API**                                   | **GET**                     | **POST**                | **PUT**                   | **DELETE**                  |
+| -------------- | ----------------------------------------- | --------------------------- | ----------------------- | ------------------------- | --------------------------- |
+| **User**       | */signup*                                 |                             | create new user         |                           |                             |
+|                | */login*                                  |                             | login & get  auth token | check duplicates                          |                             |
+|                | */logout*                                 |  logout                     |                         |                           |                             |
+|                | */users*                              | get user list           |                         |             |                             |
+|                | */users/:id*                              | get specific user           |                         | edit user info            |                             |
+|                | */users/:id/password*                       |                             |              | change password                          |                             |
+|                | */users/:id/fridge*                       | get specific  user’s fridge | add new ingredient          |                           |                             |
+|                | */users/:user_id/ingredient/:id*          |                             |                         | toggle ingredient           | delete ingredient           |
+|                | */users/:id/recipes*          |    get user's recipe list                         |                         |            |            |
+|                | */users/:id/articles*                 | get user's article list    |                         |                           |                             |
+|                | */notifications/:id*                 |      |                         |                           |    delete notification                         |
+|                | */regions*                 | get region info     |                         |                           |                             |
+| **Chatroom**   | */chatrooms*                    | get chatroom list           | create new  chatroom    |                           |                             |
+|                | */chatrooms/:id*           | get specific  chatroom      |                         |  send message        |delete specific chatroom
+| **Recipe**     | */recipes*                                | get recipe list             | create new recipe       |                           |                             |
+|                | */recipes/:id*                            | get specific  recipe        |                         |           | delete specific recipe     |
+|                | */recipes/:id/like*                       |                             |                         | toggle recipe like     |                             |
+|                | */recipes/today*                       |    get today recipe list                         |                         |     |                             |
+| **Ingredient** | */ingredients*                | get ingredient  list        |                         |                           |                             |
+| **Comment**    | */comments*                   |             | create new comment      |                           |                             |
+|     | */comments/:id*                   |             |     |        edit comment info                   |   delete specific comment                          |
+|     | */comments/:id/like*                   |             |           |      toggle comment like                     |                             |
+| **Article**    | */articles*                               | get article list            | create new article      |                           |                             |
+|                | */articles/:id*                           | get specific  article       |                         | edit article info         | delete specific  article    |
+| **Food Category**    | */foodcategory*                   | get food category list            |      |                           |                             |
 
-[제목 없음](https://www.notion.so/0193955699774c93a21d382aa5bd1aee)
 
 ***
 
@@ -132,28 +158,39 @@ AWS EC2 : Security group TCP 22, 80, 443 port open all, elastic ip issuance and 
 **5.3.2. EC2 setup**
 
 - python, virtualenv, pip
+
 ![5 3 2-1](https://user-images.githubusercontent.com/52408635/105839009-3b927b00-6014-11eb-89fc-37e89ae29ab6.png)
 - npm, node, yarn
+
 ![5 3 2-2](https://user-images.githubusercontent.com/52408635/105839016-3d5c3e80-6014-11eb-9830-51187452b4b3.png)
 - redis
+
 ![5 3 2-3](https://user-images.githubusercontent.com/52408635/105839019-3f260200-6014-11eb-87d3-0f2e3d669ec5.png)
 - gdal for postgis, java for konlpy
+
 ![5 3 2-5](https://user-images.githubusercontent.com/52408635/105839033-42b98900-6014-11eb-9db8-9967d10114da.png)
 - postgresql
+
 ![5 3 2 6](https://user-images.githubusercontent.com/52408635/105839036-43eab600-6014-11eb-870e-fd0749d94675.png)
 - application
+
 ![5 3 2 7](https://user-images.githubusercontent.com/52408635/105839049-46e5a680-6014-11eb-8558-1199449164b8.png)
 - frontend build
+
 ![5 3 2 8](https://user-images.githubusercontent.com/52408635/105839073-4cdb8780-6014-11eb-85d5-363d0b4b96af.png)
 - ssl
+
 ![4-ssl](https://user-images.githubusercontent.com/52408635/105842050-fb81c700-6018-11eb-8007-74072588136f.png)
 - nginx
+
 ![4-nginx](https://user-images.githubusercontent.com/52408635/105842134-0e949700-6019-11eb-92ac-7e43e8e73681.png)
 ![4-nginx2](https://user-images.githubusercontent.com/52408635/105842149-13f1e180-6019-11eb-8884-400b5f024163.png)
 - uwsgi
+
 ![5-ni](https://user-images.githubusercontent.com/52408635/105842090-08061f80-6019-11eb-8922-4ea642b8856b.png)
 ![5-ni2](https://user-images.githubusercontent.com/52408635/105842099-09cfe300-6019-11eb-98a5-1677982d8872.png)
 - deploy.sh
+
 ![5-deploy](https://user-images.githubusercontent.com/52408635/105842157-18b69580-6019-11eb-8a78-225295e0e899.png)
 
 **5.3.3. travis CI automatic deployment setting**
