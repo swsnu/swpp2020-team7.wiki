@@ -229,8 +229,11 @@ We acknowledged that our service requires data of good quality. Therefore, we pu
 **8.3. Test Coverage Report**
 
 **8.3.1. Frontend**
+
 <img width="507" alt="Screen Shot 2021-01-26 at 9 05 10 PM" src="https://user-images.githubusercontent.com/52408635/105843015-6aabeb00-601a-11eb-93aa-d5dad6ef35d4.png">
 <img width="505" alt="Screen Shot 2021-01-26 at 9 06 07 PM" src="https://user-images.githubusercontent.com/52408635/105843022-6c75ae80-601a-11eb-83f5-1e37ca5b4125.png">
+
 **8.3.2. Backend**
+
 <img width="289" alt="Screen Shot 2021-01-26 at 9 06 27 PM" src="https://user-images.githubusercontent.com/52408635/105843035-70a1cc00-601a-11eb-85e0-9a539d576ebc.png">
 <img width="285" alt="Screen Shot 2021-01-26 at 9 06 35 PM" src="https://user-images.githubusercontent.com/52408635/105843045-739cbc80-601a-11eb-9943-a080ee81070d.png">
